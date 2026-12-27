@@ -125,6 +125,16 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ### Fixed
 
+- **Keep-alive tidak lagi berakhir dengan `syntax error` bila repo diubah
+  selama sesi.** Step `Keep Alive` kini menyalin `scripts/` ke direktori
+  sementara di luar workspace sebelum menjalankan
+  `scripts/cinnamon/20-keep-alive.sh` (dengan `OPENCODE_STATE_REPO_DIR`
+  menunjuk ke checkout asli untuk backup WIP). Bash membaca script secara
+  bertahap; sebelumnya, perubahan/checkout file repo dari sesi desktop di
+  tengah run menggeser isi file sehingga setelah loop selesai bash membaca
+  potongan baris yang salah dan gagal dengan exit code 2 (mis. `line 204:
+  syntax error near unexpected token '('`).
+
 - **Instalasi Chrome Remote Desktop di Ubuntu 24.04 (noble) kini berhasil
   dengan `libxtst6` dari Ubuntu 26.04 (issue #18).** CRD 159 mensyaratkan
   `libxtst6 >= 2:1.2.5`, sedangkan noble hanya menyediakan `2:1.2.3`.

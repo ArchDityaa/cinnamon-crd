@@ -425,4 +425,13 @@ jobs:
           OPENCODE_SYNC_INTERVAL: ${{ vars.OPENCODE_SYNC_INTERVAL }}
           OPENCODE_SYNC_INITIAL_DELAY: ${{ vars.OPENCODE_SYNC_INITIAL_DELAY }}
           OPENCODE_SYNC_RETRY_DELAY: ${{ vars.OPENCODE_SYNC_RETRY_DELAY }}
-        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/20-keep-alive.sh"
+        run: |
+          # Jalankan dari salinan scripts/ di luar workspace. Sesi desktop
+          # (user runner) bisa mengubah/mengganti file repo selama 6 jam;
+          # bash membaca script secara bertahap, jadi perubahan di tengah
+          # jalan dapat memicu "syntax error" saat loop keep-alive selesai.
+          KEEP_ALIVE_DIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/crd-keep-alive.XXXXXX")"
+          trap 'rm -rf "$KEEP_ALIVE_DIR"' EXIT
+          cp -a "$GITHUB_WORKSPACE/scripts" "$KEEP_ALIVE_DIR/scripts"
+          OPENCODE_STATE_REPO_DIR="${OPENCODE_STATE_REPO_DIR:-$GITHUB_WORKSPACE}" \
+            bash "$KEEP_ALIVE_DIR/scripts/cinnamon/20-keep-alive.sh"
