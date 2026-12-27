@@ -91,6 +91,25 @@ sudo NEEDRESTART_MODE=l DEBIAN_FRONTEND=noninteractive apt-get install -y \
   libvirt-daemon-system \
   libvirt-clients \
   virtinst \
+  celluloid \
+  mvp \
+  mission-center \
+  baobab \
+  flameshot \
+  copyq \
+  bleachbit \
+  gdebi \
+  conky-all \
+  krusader \
+  zenmap \
+  picom \
+  wmctrl\
+  xdotool\
+  xclip \
+  variety \
+  arandr \
+  gnome-tweaks \
+  dconf-editor \
   virt-manager
 
 sudo rm -f /etc/apt/preferences.d/99-no-snap.pref
