@@ -7,6 +7,23 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ### Added
 
+- **Pemilihan mode restore session OpenCode (`opencode_state_mode`).**
+  Workflow Cinnamon 26 kini punya input `workflow_dispatch`
+  `opencode_state_mode` dengan pilihan `restore` (default, perilaku lama),
+  `fresh` (lewati restore, sync tetap aktif), dan `fresh-no-sync` (lewati
+  restore dan sync sehingga snapshot lama aman).
+  - `scripts/cinnamon/07-restore-opencode-state.sh` melewati seluruh bundel
+    snapshot pada mode `fresh`/`fresh-no-sync` tanpa request jaringan atau
+    perubahan home.
+  - `scripts/cinnamon/20-keep-alive.sh` dan
+    `scripts/cinnamon/21-sync-opencode-state.sh` menonaktifkan daemon sync,
+    final sync, serta upload pada mode `fresh-no-sync` (dengan guard berlapis).
+  - Workflow meneruskan `OPENCODE_STATE_MODE` ke step restore dan keep-alive;
+    workflow publik juga meneruskan variable `OPENCODE_STATE_BRANCH` agar
+    konsisten dengan repo privat.
+  - Unit test baru mencakup skip restore di mode fresh, penolakan mode tidak
+    valid, dan skip sync di mode `fresh-no-sync`. Dokumentasi `README.md` /
+    `README.en.md` diperbarui.
 - **Dokumentasi: screenshot Cinnamon 26 di README.**
   Menambahkan `docs/images/cinnamon-desktop.png`,
   `docs/images/cinnamon-menu.png`, `docs/images/cinnamon-themes.png`,

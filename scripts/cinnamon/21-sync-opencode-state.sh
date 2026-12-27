@@ -9,6 +9,8 @@
 #   --interval <detik>  interval sukses mode loop (default: OPENCODE_SYNC_INTERVAL atau 300)
 #
 # Secret/variable:
+#   OPENCODE_STATE_MODE         (opsional) restore|fresh|fresh-no-sync, default restore
+#                               (fresh-no-sync melewati sync sepenuhnya)
 #   SESSION_BACKUP_TOKEN        (secret) token repo backup privat
 #   SESSION_STATE_PASSPHRASE    (secret) passphrase enkripsi OpenSSL
 #   OPENCODE_STATE_REPO         (opsional) default ArchDityaa/gnome-crd-session-backup
@@ -58,6 +60,19 @@ if [[ ! "$RETRY_DELAY" =~ ^[0-9]+$ ]] || [ "$RETRY_DELAY" -lt 1 ]; then
   state_err "Retry delay tidak valid: $RETRY_DELAY"
   exit 2
 fi
+
+STATE_MODE="${OPENCODE_STATE_MODE:-restore}"
+case "$STATE_MODE" in
+  restore|fresh) ;;
+  fresh-no-sync)
+    echo "[INFO] Sync state OpenCode dilewati: mode fresh-no-sync (snapshot lama dipertahankan)."
+    exit 0
+    ;;
+  *)
+    state_err "OPENCODE_STATE_MODE tidak valid: ${STATE_MODE} (pilihan: restore, fresh, fresh-no-sync)."
+    exit 2
+    ;;
+esac
 
 TOKEN="${SESSION_BACKUP_TOKEN:-}"
 PASSPHRASE="${SESSION_STATE_PASSPHRASE:-}"

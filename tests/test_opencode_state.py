@@ -384,6 +384,33 @@ class RestoreTest(unittest.TestCase):
         self.assertIn("Restore state OpenCode dilewati", res.stdout)
         self.assertEqual(self.server.requests, [])
 
+    def test_restore_skips_in_fresh_modes_even_with_snapshot(self) -> None:
+        latest_enc, latest_sha = build_snapshot(
+            self.tmp, passphrase=PASSPHRASE, snapshot_id="20261227-000001",
+            marker="latest",
+        )
+        self.server = StaticContentsServer({
+            "opencode-state-latest.tar.gz.enc": latest_enc,
+            "opencode-state-latest.tar.gz.enc.sha256": latest_sha.encode(),
+        })
+        for mode in ("fresh", "fresh-no-sync"):
+            with self.subTest(mode=mode):
+                res = self.run_restore(extra_env={"OPENCODE_STATE_MODE": mode})
+                self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+                self.assertIn(f"mode {mode} dipilih", res.stdout)
+                self.assertFalse((self.home / ".config/opencode").exists())
+                self.assertFalse((self.home / ".local/share/opencode").exists())
+                self.assertFalse((self.home / ".9router").exists())
+                self.assertFalse((self.home / "restore").exists())
+                self.assertEqual(self.server.requests, [])
+
+    def test_restore_invalid_mode_fails(self) -> None:
+        self.server = StaticContentsServer({})
+        res = self.run_restore(extra_env={"OPENCODE_STATE_MODE": "invalid"})
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("OPENCODE_STATE_MODE tidak valid", res.stdout + res.stderr)
+        self.assertEqual(self.server.requests, [])
+
 
 class SyncTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -599,6 +626,36 @@ class SyncTest(unittest.TestCase):
                              timeout=30)
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("Sync state OpenCode dilewati", res.stdout)
+        self.assertIsNone(self.branch_sha())
+
+    def test_sync_skips_in_fresh_no_sync_mode(self) -> None:
+        env = self.base_env({"OPENCODE_STATE_MODE": "fresh-no-sync"})
+        res = subprocess.run(["bash", str(SYNC), "--final"], env=env, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             timeout=30)
+        self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+        self.assertIn("Sync state OpenCode dilewati", res.stdout)
+        self.assertIn("fresh-no-sync", res.stdout)
+        self.assertIsNone(self.branch_sha())
+        with self.server.lock:
+            self.assertEqual(self.server.ref_times, [])
+
+    def test_sync_runs_in_fresh_mode(self) -> None:
+        env = self.base_env({"OPENCODE_STATE_MODE": "fresh"})
+        res = subprocess.run(["bash", str(SYNC), "--final"], env=env, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             timeout=90)
+        self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+        self.assertIn("Sync state OpenCode selesai", res.stdout)
+        self.assertIsNotNone(self.branch_sha())
+
+    def test_sync_invalid_mode_fails(self) -> None:
+        env = self.base_env({"OPENCODE_STATE_MODE": "invalid"})
+        res = subprocess.run(["bash", str(SYNC), "--once"], env=env, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             timeout=30)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("OPENCODE_STATE_MODE tidak valid", res.stdout + res.stderr)
         self.assertIsNone(self.branch_sha())
 
     def test_loop_initial_delay_and_fast_retry(self) -> None:

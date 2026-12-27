@@ -7,6 +7,15 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
 
 C_CYAN='\033[1;36m'; C_GREEN='\033[1;32m'; C_YELLOW='\033[1;33m'; C_NC='\033[0m'
 
+STATE_MODE="${OPENCODE_STATE_MODE:-restore}"
+case "$STATE_MODE" in
+  restore|fresh|fresh-no-sync) ;;
+  *)
+    echo "::error::OPENCODE_STATE_MODE tidak valid: ${STATE_MODE} (pilihan: restore, fresh, fresh-no-sync)." >&2
+    exit 2
+    ;;
+esac
+
 # X11 sesi Cinnamon dijalankan CRD sebagai child process (bukan unit
 # systemd user). Jadi yang dipantau:
 #   1. service chrome-remote-desktop@runner (host CRD);
@@ -71,7 +80,9 @@ echo -e "  [INFO] Access : https://remotedesktop.google.com/access"
 echo -e "  [INFO] User   : runner"
 echo "=============================================================="
 
-if [ -n "${SESSION_STATE_PASSPHRASE:-}" ] && [ -n "${SESSION_BACKUP_TOKEN:-}" ] && [ -f "$SYNC_SCRIPT" ]; then
+if [ "$STATE_MODE" = "fresh-no-sync" ]; then
+  echo -e "  ${C_YELLOW}[INFO] Sync state OpenCode dimatikan (mode fresh-no-sync; snapshot lama dipertahankan).${C_NC}"
+elif [ -n "${SESSION_STATE_PASSPHRASE:-}" ] && [ -n "${SESSION_BACKUP_TOKEN:-}" ] && [ -f "$SYNC_SCRIPT" ]; then
   bash "$SYNC_SCRIPT" --loop --interval "$SYNC_INTERVAL" &
   SYNC_PID=$!
   echo -e "  ${C_YELLOW}[INFO] Sync state OpenCode aktif tiap ${SYNC_INTERVAL}s (PID ${SYNC_PID}).${C_NC}"
@@ -197,7 +208,9 @@ while :; do
 done
 
 stop_sync_daemon
-if [ -n "${SESSION_STATE_PASSPHRASE:-}" ] && [ -n "${SESSION_BACKUP_TOKEN:-}" ] && [ -f "$SYNC_SCRIPT" ]; then
+if [ "$STATE_MODE" = "fresh-no-sync" ]; then
+  echo -e "  [INFO] Final sync state OpenCode dilewati (mode fresh-no-sync; snapshot lama dipertahankan).${C_NC}"
+elif [ -n "${SESSION_STATE_PASSPHRASE:-}" ] && [ -n "${SESSION_BACKUP_TOKEN:-}" ] && [ -f "$SYNC_SCRIPT" ]; then
   echo -e "  ${C_YELLOW}[INFO] Final sync state OpenCode sebelum job berakhir...${C_NC}"
   if ! timeout 80 bash "$SYNC_SCRIPT" --final; then
     echo "::warning::Final sync state OpenCode gagal/timeout; snapshot periodik terakhir tetap tersimpan."

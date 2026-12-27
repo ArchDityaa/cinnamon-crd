@@ -149,6 +149,19 @@ tidak hilang saat runner berganti. Aktifkan dengan secret di
 Repo backup sengaja tetap bernama `gnome-crd-session-backup` agar snapshot
 yang sudah ada tidak terganggu.
 
+Saat menjalankan workflow, input `opencode_state_mode` memilih perilaku state
+OpenCode:
+
+| Mode | Restore | Sync | Keterangan |
+|---|---|---|---|
+| `restore` (default) | Ya | Ya | Perilaku lama; bila `latest` gagal fallback ke `previous`, lalu lanjut fresh dengan peringatan bila keduanya gagal. |
+| `fresh` | Tidak | Ya | Mulai dari state baru; snapshot `latest` lama akan tergantikan setelah sync pertama (hanya tersisa sementara sebagai `previous`). |
+| `fresh-no-sync` | Tidak | Tidak | Mulai dari state baru tanpa menyentuh snapshot lama; backup tetap aman. |
+
+Mode `fresh` dan `fresh-no-sync` melewati seluruh bundel snapshot (sesi,
+config, credential, `.9router`, dan WIP repo). Tanpa secret di atas, workflow
+tetap berjalan normal di semua mode.
+
 Opsional: variable `OPENCODE_STATE_REPO` (default
 `ArchDityaa/gnome-crd-session-backup`), `OPENCODE_CLI_VERSION` (pin versi npm),
 `OPENCODE_SYNC_INTERVAL` (detik, default 300), `OPENCODE_SYNC_INITIAL_DELAY`

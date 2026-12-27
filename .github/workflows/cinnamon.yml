@@ -57,6 +57,14 @@ on:
         description: "Jalankan di repo PUBLIK — saya paham risikonya (URL form dan kunci E2E bisa dibaca siapa pun, sesi bisa dibajak). Wajib: secret CRD_PIN non-default."
         type: boolean
         default: false
+      opencode_state_mode:
+        description: "Mode state OpenCode: restore = pulihkan snapshot (default); fresh = mulai bersih + sync (snapshot lama akan tergantikan); fresh-no-sync = mulai bersih tanpa restore/sync (snapshot lama aman)."
+        type: choice
+        default: restore
+        options:
+          - restore
+          - fresh
+          - fresh-no-sync
 
 # Token hanya perlu membaca repo. Jangan beri default write yang lebih luas.
 permissions:
@@ -137,6 +145,10 @@ jobs:
       # ArchDityaa/gnome-crd-session-backup (branch `state`).
       # Restore bersifat opsional: bila secret belum diisi atau snapshot
       # belum ada, script keluar sukses dan workflow lanjut normal.
+      # Mode dipilih lewat input opencode_state_mode:
+      #   restore         -> pulihkan snapshot (default, perilaku lama)
+      #   fresh           -> lewati restore, sync tetap aktif
+      #   fresh-no-sync   -> lewati restore dan sync (backup lama aman)
       # ============================================================
       - name: Install OpenCode CLI
         env:
@@ -145,9 +157,11 @@ jobs:
 
       - name: Restore OpenCode State
         env:
+          OPENCODE_STATE_MODE: ${{ inputs.opencode_state_mode }}
           SESSION_BACKUP_TOKEN: ${{ secrets.SESSION_BACKUP_TOKEN }}
           SESSION_STATE_PASSPHRASE: ${{ secrets.SESSION_STATE_PASSPHRASE }}
           OPENCODE_STATE_REPO: ${{ vars.OPENCODE_STATE_REPO }}
+          OPENCODE_STATE_BRANCH: ${{ vars.OPENCODE_STATE_BRANCH }}
         run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/07-restore-opencode-state.sh"
 
       - id: dated
@@ -422,9 +436,11 @@ jobs:
       # ============================================================
       - name: Keep Alive
         env:
+          OPENCODE_STATE_MODE: ${{ inputs.opencode_state_mode }}
           SESSION_BACKUP_TOKEN: ${{ secrets.SESSION_BACKUP_TOKEN }}
           SESSION_STATE_PASSPHRASE: ${{ secrets.SESSION_STATE_PASSPHRASE }}
           OPENCODE_STATE_REPO: ${{ vars.OPENCODE_STATE_REPO }}
+          OPENCODE_STATE_BRANCH: ${{ vars.OPENCODE_STATE_BRANCH }}
           OPENCODE_SYNC_INTERVAL: ${{ vars.OPENCODE_SYNC_INTERVAL }}
           OPENCODE_SYNC_INITIAL_DELAY: ${{ vars.OPENCODE_SYNC_INITIAL_DELAY }}
           OPENCODE_SYNC_RETRY_DELAY: ${{ vars.OPENCODE_SYNC_RETRY_DELAY }}

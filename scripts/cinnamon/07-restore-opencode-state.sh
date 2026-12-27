@@ -3,6 +3,9 @@
 # backup privat ke home runner SEBELUM desktop/OpenCode dipakai.
 # Bersifat opsional: bila secret belum lengkap atau snapshot belum ada,
 # script keluar dengan sukses tanpa mengubah apa pun.
+# Mode dipilih lewat OPENCODE_STATE_MODE:
+#   restore (default) -> pulihkan snapshot
+#   fresh / fresh-no-sync -> lewati restore sepenuhnya (state baru)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,6 +25,19 @@ echo ""
 echo "------------------------------------------------------------"
 echo -e "${C_CYAN}[STEP 07/21] RESTORE OPENCODE STATE${C_NC}"
 echo "------------------------------------------------------------"
+
+STATE_MODE="${OPENCODE_STATE_MODE:-restore}"
+case "$STATE_MODE" in
+  restore) ;;
+  fresh|fresh-no-sync)
+    echo -e "${C_YELLOW}[INFO] Restore state OpenCode dilewati: mode ${STATE_MODE} dipilih (mulai dari state baru).${C_NC}"
+    exit 0
+    ;;
+  *)
+    echo -e "${C_RED}[FAIL] OPENCODE_STATE_MODE tidak valid: ${STATE_MODE} (pilihan: restore, fresh, fresh-no-sync).${C_NC}"
+    exit 2
+    ;;
+esac
 
 TOKEN="${SESSION_BACKUP_TOKEN:-}"
 PASSPHRASE="${SESSION_STATE_PASSPHRASE:-}"

@@ -146,6 +146,19 @@ Actions**:
 The backup repo intentionally keeps the name `gnome-crd-session-backup` so
 existing snapshots keep working.
 
+When running the workflow, the `opencode_state_mode` input selects OpenCode
+state behavior:
+
+| Mode | Restore | Sync | Notes |
+|---|---|---|---|
+| `restore` (default) | Yes | Yes | Existing behavior; falls back to `previous` when `latest` fails, then warns and continues fresh if both fail. |
+| `fresh` | No | Yes | Starts from a new state; the old `latest` snapshot is replaced after the first sync (only briefly retained as `previous`). |
+| `fresh-no-sync` | No | No | Starts from a new state without touching the old snapshot; the backup stays intact. |
+
+The `fresh` and `fresh-no-sync` modes skip the entire snapshot bundle
+(sessions, config, credentials, `.9router`, and repo WIP). Without the secrets
+above, the workflow still runs normally in every mode.
+
 Optional: variable `OPENCODE_STATE_REPO` (default
 `ArchDityaa/gnome-crd-session-backup`), `OPENCODE_CLI_VERSION` (pin the npm
 version), `OPENCODE_SYNC_INTERVAL` (seconds, default 300),
