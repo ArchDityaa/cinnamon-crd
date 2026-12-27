@@ -123,6 +123,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
     verifikasi DNS/HTTPS/nonce, pemilihan provider, failover, redaksi rahasia,
     serta cleanup process-group.
 
+### Changed
+
+- **Prompt terminal disamarkan tanpa mengubah sistem.** Blok `PS1`
+  idempoten di `/home/runner/.bashrc` menampilkan prompt berwarna
+  `user@cinnamon` (dapat dioverride lewat `CRD_PROMPT_HOST`, mis.
+  `cinnamon-private`) tanpa mengganti user `runner`, hostname runner, maupun
+  akun sistem. Verifikasi ditambahkan di step `Verify Installation`.
+
 ### Fixed
 
 - **Keep-alive tidak lagi berakhir dengan `syntax error` bila repo diubah

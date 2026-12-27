@@ -83,6 +83,54 @@ echo -e "${C_YELLOW}[INFO] Setting NEEDRESTART_MODE=l for runner (prevents servi
 echo 'export NEEDRESTART_MODE=l' | sudo tee -a /home/runner/.bashrc > /dev/null
 echo 'export NEEDRESTART_SUSPEND=1' | sudo tee -a /home/runner/.bashrc > /dev/null
 
+# Prompt terminal disamarkan sebagai tampilan saja; user sistem tetap `runner`
+# dan hostname sistem tetap hostname runner GitHub. Publik: user@cinnamon,
+# privat: user@cinnamon-private (lewat CRD_PROMPT_HOST di workflow).
+PROMPT_USER="${CRD_PROMPT_USER:-user}"
+PROMPT_HOST="${CRD_PROMPT_HOST:-cinnamon}"
+if ! [[ "$PROMPT_USER" =~ ^[A-Za-z0-9._-]+$ ]] || ! [[ "$PROMPT_HOST" =~ ^[A-Za-z0-9._-]+$ ]]; then
+  echo -e "${C_RED}[FAIL] CRD_PROMPT_USER/CRD_PROMPT_HOST tidak valid: ${PROMPT_USER}@${PROMPT_HOST}${C_NC}"
+  exit 1
+fi
+BASHRC="/home/runner/.bashrc"
+if ! sudo test -f "$BASHRC"; then
+  if [ -f /etc/skel/.bashrc ]; then
+    sudo install -o runner -g runner -m 0644 /etc/skel/.bashrc "$BASHRC"
+  else
+    sudo install -o runner -g runner -m 0644 /dev/null "$BASHRC"
+  fi
+fi
+sudo python3 - "$BASHRC" "$PROMPT_USER" "$PROMPT_HOST" <<'PY'
+import pathlib
+import re
+import sys
+
+path = pathlib.Path(sys.argv[1])
+user, host = sys.argv[2], sys.argv[3]
+text = path.read_text(encoding="utf-8")
+block = (
+    "# >>> cinnamon-crd prompt >>>\n"
+    "# Prompt tampilan statis; user & hostname sistem tidak diubah.\n"
+    f"PS1='\\[\\033[01;32m\\]{user}@{host}\\[\\033[00m\\]:"
+    "\\[\\033[01;34m\\]\\w\\[\\033[00m\\]\\$ '\n"
+    "# <<< cinnamon-crd prompt <<<\n"
+)
+pattern = re.compile(
+    r"# >>> cinnamon-crd prompt >>>.*?# <<< cinnamon-crd prompt <<<\n?",
+    re.DOTALL,
+)
+if pattern.search(text):
+    text = pattern.sub(lambda _match: block, text, count=1)
+else:
+    if text and not text.endswith("\n"):
+        text += "\n"
+    text += block
+path.write_text(text, encoding="utf-8")
+PY
+sudo chown runner:runner "$BASHRC"
+sudo chmod 0644 "$BASHRC"
+echo -e "${C_GREEN}[OK] Prompt terminal: ${PROMPT_USER}@${PROMPT_HOST} (tampilan saja; user sistem tetap runner).${C_NC}"
+
 sudo mkdir -p /home/runner/Desktop
 
 sudo chown -R runner:runner /home/runner

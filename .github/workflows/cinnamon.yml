@@ -192,6 +192,7 @@ jobs:
       - name: Setup Remote User
         env:
           RUNNER_PASSWORD: ${{ secrets.RUNNER_PASSWORD }}
+          CRD_PROMPT_HOST: cinnamon
         run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/03-setup-remote-user.sh"
 
       # ============================================================
@@ -398,6 +399,8 @@ jobs:
       # VERIFY
       # ============================================================
       - name: Verify Installation
+        env:
+          CRD_PROMPT_HOST: cinnamon
         run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/19-verify-installation.sh"
 
       # ============================================================

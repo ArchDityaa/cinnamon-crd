@@ -214,6 +214,17 @@ echo "::group::[CHECK] Remote user"
 id runner
 echo "::endgroup::"
 
+echo "::group::[CHECK] terminal prompt"
+EXPECTED_PROMPT_HOST="${CRD_PROMPT_HOST:-cinnamon}"
+if sudo grep -Fq '# >>> cinnamon-crd prompt >>>' /home/runner/.bashrc &&
+   sudo grep -Fq "user@${EXPECTED_PROMPT_HOST}\[" /home/runner/.bashrc; then
+  echo -e "${C_GREEN}[OK] Prompt terminal memakai user@${EXPECTED_PROMPT_HOST} (tampilan statis; user sistem tetap runner).${C_NC}"
+else
+  echo "[WARN] Prompt terminal belum sesuai harapan (${EXPECTED_PROMPT_HOST})."
+fi
+sudo grep -A3 '# >>> cinnamon-crd prompt >>>' /home/runner/.bashrc || true
+echo "::endgroup::"
+
 echo "::group::[CHECK] KVM / Virtualization"
 ls -l /dev/kvm || true
 getent group kvm libvirt || true
