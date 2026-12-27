@@ -1,28 +1,40 @@
 # Menambahkan screenshot ke README
 
-README repo ini punya slot screenshot yang **belum diaktifkan** (sengaja
-dikomentari) sampai ada gambar asli. Panduan ini menjelaskan cara mengambil
-screenshot dari sesi Chrome Remote Desktop dan memasukkannya ke repo.
+README repo ini sudah punya galeri **Tangkapan layar (Cinnamon 26)** di
+`README.md` / `README.en.md` dengan gambar di `docs/images/cinnamon-*.png`.
+Panduan ini menjelaskan cara mengambil screenshot baru dari sesi Chrome Remote
+Desktop dan memasukkannya ke repo.
 
 ---
 
 ## 1. Ambil screenshot di dalam sesi CRD
 
-Cara termudah, semuanya dari dalam desktop GNOME:
+Semua perintah dijalankan di terminal sesi desktop (Cinnamon 26 / GNOME):
 
 | Cara | Perintah / tombol |
 |---|---|
 | Tombol | <kbd>Print Screen</kbd> (seluruh layar) atau <kbd>Alt</kbd>+<kbd>Print</kbd> (jendela aktif) |
 | GUI | Tekan <kbd>Super</kbd> → cari **Screenshot** |
 | Terminal | `gnome-screenshot -f ~/Pictures/desktop.png` |
+| Terminal (ImageMagick) | `import -window root ~/Pictures/desktop.png` |
 | Terminal (delay 5 dtk) | `sleep 5; gnome-screenshot -f ~/Pictures/overview.png` |
 
-Hasilnya tersimpan di `~/Pictures` (folder yang sama dengan wallpaper).
+Tips untuk Cinnamon 26:
 
-> Tips: aktifkan dulu animasi & tema supaya screenshot mewakili tampilan asli.
-> Workflow GNOME 24.04 & Cinnamon 26 sudah menyiapkan tema Catppuccin Macchiato
-> + wallpaper + animasi; workflow Wayland BETA sengaja vanilla (tema/wallpaper
-> default GNOME, tanpa shortcut di Desktop).
+- **Gunakan workspace kosong** (`Ctrl+Alt+Down` atau `wmctrl -s 2`) supaya
+  jendela OpenCode/terminal sesi tidak ikut terpotret — layar itu bisa memuat
+  percakapan atau token pribadi.
+- **Jauhkan kursor dari panel dan widget** sebelum menangkap layar, misalnya
+  `xdotool mousemove 600 700`, agar tooltip jam tidak muncul.
+- Widget **Conky** (kanan atas) dan **Cava Visualizer** (kiri bawah) selalu
+  tampil di setiap workspace; jendela aplikasi bisa dipindah/di-resize agar
+  keduanya tetap terlihat.
+- Untuk shot Nemo + htop seperti di README: buka repo dengan
+  `nemo --no-desktop ~/work/gnome-crd/gnome-crd` lalu `Ctrl+2` (list view);
+  terminal: `gnome-terminal --window --title htop -- bash -c 'htop; exec bash'`.
+- Untuk **Cinnamon Settings → Themes**: `cinnamon-settings themes`.
+- Untuk **menu aplikasi**: klik tombol menu di kiri bawah panel, tunggu menu
+  terbuka, lalu potret layar.
 
 ---
 
@@ -43,7 +55,7 @@ logout**. Pilih salah satu:
 
 Cara ini tidak butuh PAT dan tidak perlu `git` sama sekali.
 
-### Cara B — lewat git + Personal Access Token
+### Cara B — lewat git + GitHub CLI / Personal Access Token
 
 ```bash
 git clone https://github.com/<USER>/gnome-crd.git
@@ -56,9 +68,10 @@ git push -u origin docs/screenshots
 # lalu buka Pull Request di GitHub
 ```
 
-Saat `git push` diminta password, masukkan **Personal Access Token**
-(scope `repo`) — bukan password akun. Buat di
-<https://github.com/settings/tokens>.
+Jika memakai `git push` biasa dan diminta password, masukkan **Personal Access
+Token** (scope `repo`) — bukan password akun. Buat di
+<https://github.com/settings/tokens>. Jika sudah `gh auth login`, cukup
+`git push` (kredensial diambil dari `gh`).
 
 ### Cara C — kirim ke pemelihara repo
 
@@ -71,16 +84,26 @@ Lampirkan gambar ke chat/issue/PR, lalu pemelihara repo yang memasangnya.
 Supaya README tetap cepat di-load dan terlihat rapi:
 
 - **Format:** PNG (default `gnome-screenshot`) atau WebP.
-- **Lebar:** maksimal ~1600 px (CRD berjalan 1280x720, jadi sudah pas).
+- **Lebar:** maksimal ~1600 px (CRD Cinnamon berjalan 1024x768, jadi sudah pas).
 - **Ukuran file:** usahakan < 500 KB per gambar.
 - **Lokasi:** `docs/images/`.
 - **Penamaan:** huruf kecil, pakai tanda hubung.
 
-Nama yang sudah disiapkan di README:
+Gambar yang sudah terpasang di README:
+
+| Nama file | Isi |
+|---|---|
+| `docs/images/cinnamon-desktop.png` | Desktop Cinnamon 26 bersih: wallpaper Catppuccin, widget Conky (kanan atas) + Cava Visualizer (kiri bawah) |
+| `docs/images/cinnamon-menu.png` | Menu aplikasi Cinnamon dengan tema Catppuccin |
+| `docs/images/cinnamon-themes.png` | Cinnamon Settings → Themes (Catppuccin Macchiato + Mauve, Zafiro Nord Dark Black) |
+| `docs/images/cinnamon-nemo.png` | Nemo menampilkan isi repo `gnome-crd` |
+| `docs/images/cinnamon-htop.png` | Terminal Catppuccin menjalankan `htop` di samping widget desktop |
+
+Slot lama yang belum terisi (opsional, untuk GNOME 24.04 / Wayland):
 
 | Nama file | Isi yang disarankan |
 |---|---|
-| `docs/images/desktop.png` | Tampilan utama: wallpaper, top bar, terminal terbuka |
+| `docs/images/desktop.png` | Desktop GNOME dengan tema Catppuccin |
 | `docs/images/overview.png` | GNOME **Activities / overview** (menunjukkan animasi hidup) |
 | `docs/images/apps.png` | VS Code dan/atau Chrome sedang dipakai |
 | `docs/images/access-page.png` | Halaman `remotedesktop.google.com/access` dengan device **gnome** |
@@ -91,20 +114,19 @@ browser + halaman Remote Access.
 
 ---
 
-## 4. Aktifkan slot di README
+## 4. Tambah ke galeri README
 
-Di `README.md` dan `README.en.md` ada blok yang dikomentari:
+Galeri aktif ada di bagian **Tangkapan layar (Cinnamon 26)** pada `README.md`
+dan **Screenshots (Cinnamon 26)** pada `README.en.md`. Setelah file gambar ada
+di `docs/images/`:
 
-```html
-<!-- SCREENSHOTS ...
-## Tangkapan layar
-...
--->
-```
+1. Tambahkan baris `<img src="docs/images/..." alt="..." width="400">` (atau
+   `width="820"` untuk gambar utama) beserta `<sub>` keterangan di tabel galeri.
+2. Perbarui tabel "Gambar yang sudah terpasang" di dokumen ini.
+3. Commit dan push.
 
-Setelah file gambar tersedia di `docs/images/`, hapus pembuka `<!-- SCREENSHOTS`
-dan penutup `-->` pada blok tersebut. Commit, lalu README akan menampilkan
-galeri screenshot.
+Untuk mengganti gambar yang sudah ada, cukup timpa file dengan nama yang sama
+(tidak perlu mengubah README).
 
 ---
 

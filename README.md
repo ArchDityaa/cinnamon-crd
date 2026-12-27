@@ -50,6 +50,7 @@ Akses dari browser lewat Chrome Remote Desktop — tanpa install apa pun di komp
 - [Apa yang Anda dapatkan](#apa-yang-anda-dapatkan)
 - [Varian desktop](#varian-desktop)
 - [GNOME 26 Wayland (terverifikasi)](#gnome-26-wayland-terverifikasi)
+- [Tangkapan layar (Cinnamon 26)](#tangkapan-layar-cinnamon-26)
 - [Persyaratan](#persyaratan)
 - [Cara pakai (5 langkah)](#cara-pakai-5-langkah)
 - [Setelah terhubung](#setelah-terhubung)
@@ -254,17 +255,42 @@ satu workflow saat menjalankan Actions.
 
 ---
 
-<!-- SCREENSHOTS: blok ini sengaja dikomentari sampai gambar asli tersedia.
-     Cara mengambil dan mengunggah gambar: docs/adding-screenshots.md
-     Setelah file tersedia di docs/images/, hapus baris pembuka komentar ini
-     beserta baris penutupnya, lalu uncomment masing-masing baris .
+## Tangkapan layar (Cinnamon 26)
 
-     Gambar yang dibutuhkan:
-       - docs/images/desktop.png   — Desktop GNOME/Cinnamon dengan tema Catppuccin
-       - docs/images/overview.png  — GNOME overview / Activities
-       - docs/images/apps.png      — VS Code dan Chrome di sesi CRD
-       - docs/images/safe-upgrade.png — Menjalankan sudo safe-upgrade
--->
+<p align="center">
+  <img src="docs/images/cinnamon-desktop.png" alt="Desktop Cinnamon 26 dengan wallpaper Catppuccin, widget Conky di kanan atas, dan Cava Visualizer di kiri bawah" width="820">
+  <br>
+  <sub>Desktop Cinnamon 26: wallpaper Catppuccin, Conky di kanan atas, dan Cava Visualizer di kiri bawah.</sub>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-menu.png" alt="Menu aplikasi Cinnamon dengan tema Catppuccin" width="400"><br>
+      <sub>Menu aplikasi</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-themes.png" alt="Cinnamon Settings — Themes: Catppuccin Macchiato + Mauve, Zafiro Nord Dark Black" width="400"><br>
+      <sub>Cinnamon Settings → Themes (Catppuccin Macchiato + Mauve)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-nemo.png" alt="Nemo menampilkan isi repo gnome-crd" width="400"><br>
+      <sub>Nemo (file manager)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-htop.png" alt="Terminal dengan tema Catppuccin menjalankan htop" width="400"><br>
+      <sub>Terminal + htop</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>Semua diambil dari sesi workflow Cinnamon 26 (1024×768) dengan tema
+Catppuccin Macchiato + Mauve, ikon Zafiro Nord Dark Black, font JetBrainsMono
+Nerd Font, dan panel Cinnamon.</sub>
+
+---
 
 ## Persyaratan
 

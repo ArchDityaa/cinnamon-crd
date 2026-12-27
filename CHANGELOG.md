@@ -7,6 +7,15 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ### Added
 
+- **Dokumentasi: screenshot Cinnamon 26 di README.**
+  Menambahkan `docs/images/cinnamon-desktop.png`,
+  `docs/images/cinnamon-menu.png`, `docs/images/cinnamon-themes.png`,
+  `docs/images/cinnamon-nemo.png`, dan `docs/images/cinnamon-htop.png` yang
+  diambil langsung dari sesi workflow Cinnamon 26 (desktop + widget Conky/Cava,
+  menu aplikasi, Cinnamon Settings → Themes, Nemo, dan terminal + `htop`).
+  Galeri "Tangkapan layar (Cinnamon 26)" / "Screenshots (Cinnamon 26)" aktif di
+  `README.md` / `README.en.md`, dan `docs/adding-screenshots.md` diperbarui
+  dengan panduan pengambilan screenshot di Cinnamon.
 - **Cinnamon 26: widget desktop Conky + visualizer Cava (selalu aktif).**
   Workflow Cinnamon kini memasang `cava`, `python3-numpy`, dan binding Python
   GTK3/Pango/Cairo di `scripts/cinnamon/02-install-cinnamon-desktop.sh`, lalu

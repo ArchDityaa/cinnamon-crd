@@ -48,6 +48,7 @@ Connect from your browser via Chrome Remote Desktop — nothing to install local
 - [What you get](#what-you-get)
 - [Desktop variants](#desktop-variants)
 - [GNOME 26 Wayland (verified)](#gnome-26-wayland-verified)
+- [Screenshots (Cinnamon 26)](#screenshots-cinnamon-26)
 - [Requirements](#requirements)
 - [Usage (5 steps)](#usage-5-steps)
 - [After you connect](#after-you-connect)
@@ -251,17 +252,42 @@ Pick either workflow when you run Actions.
 
 ---
 
-<!-- SCREENSHOTS: this block is commented out until real images exist.
-     How to capture and upload: docs/adding-screenshots.md
-     Once the files are in docs/images/, remove the opening comment line
-     along with the closing line, then uncomment each  tag.
+## Screenshots (Cinnamon 26)
 
-     Images needed:
-       - docs/images/desktop.png   — GNOME/Cinnamon desktop with Catppuccin theme
-       - docs/images/overview.png  — GNOME overview / Activities
-       - docs/images/apps.png      — VS Code and Chrome running in the CRD session
-       - docs/images/safe-upgrade.png — Running sudo safe-upgrade
--->
+<p align="center">
+  <img src="docs/images/cinnamon-desktop.png" alt="Cinnamon 26 desktop with Catppuccin wallpaper, top-right Conky widget, and bottom-left Cava Visualizer" width="820">
+  <br>
+  <sub>Cinnamon 26 desktop: Catppuccin wallpaper, Conky at the top right, and Cava Visualizer at the bottom left.</sub>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-menu.png" alt="Cinnamon application menu in the Catppuccin theme" width="400"><br>
+      <sub>Application menu</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-themes.png" alt="Cinnamon Settings — Themes: Catppuccin Macchiato + Mauve, Zafiro Nord Dark Black" width="400"><br>
+      <sub>Cinnamon Settings → Themes (Catppuccin Macchiato + Mauve)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-nemo.png" alt="Nemo showing the gnome-crd repository" width="400"><br>
+      <sub>Nemo (file manager)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/cinnamon-htop.png" alt="Catppuccin-themed terminal running htop" width="400"><br>
+      <sub>Terminal + htop</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>All captured in a Cinnamon 26 workflow session (1024×768) with the
+Catppuccin Macchiato + Mauve theme, Zafiro Nord Dark Black icons, JetBrainsMono
+Nerd Font, and the Cinnamon panel.</sub>
+
+---
 
 ## Requirements
 
