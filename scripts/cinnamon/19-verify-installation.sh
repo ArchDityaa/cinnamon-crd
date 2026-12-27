@@ -147,6 +147,15 @@ pgrep -a cava || true
 pgrep -af 'bin/cava-visualizer' | grep -v pgrep || true
 echo "::endgroup::"
 
+echo "::group::[CHECK] polkit colord (sesi CRD tanpa seat)"
+if sudo test -f /etc/polkit-1/rules.d/60-crd-colord.rules &&
+   sudo grep -q 'org.freedesktop.color-manager' /etc/polkit-1/rules.d/60-crd-colord.rules; then
+  echo -e "${C_GREEN}[OK] Aturan polkit colord terpasang (user runner tidak diminta autentikasi).${C_NC}"
+else
+  echo "[WARN] Aturan polkit colord belum terpasang."
+fi
+echo "::endgroup::"
+
 echo "::group::[CHECK] timezone (Asia/Jakarta)"
 cat /etc/timezone || true
 ls -l /etc/localtime || true

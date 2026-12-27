@@ -1,0 +1,14 @@
+// Sesi desktop Chrome Remote Desktop berjalan sebagai sesi logind tanpa seat
+// (Seat kosong), sehingga polkit menganggapnya bukan sesi lokal
+// (subject.local = false). Karena itu policy bawaan colord
+// (allow_active=yes) tidak berlaku dan csd-color memicu dialog
+// "Authentication is required to create a color managed device".
+//
+// Izinkan user desktop ephemeral 'runner' mengelola perangkat warna lewat
+// colord tanpa dialog autentikasi.
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.color-manager.") == 0 &&
+        subject.user == "runner") {
+        return polkit.Result.YES;
+    }
+});

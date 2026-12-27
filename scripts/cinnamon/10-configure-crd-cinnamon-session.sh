@@ -45,6 +45,16 @@ sudo chmod +x /usr/local/bin/set-resolution.sh
 sudo -u runner mkdir -p /home/runner/.config/autostart
 sudo install -D -m 0644 -o runner -g runner "$REPO_ROOT/assets/cinnamon/autostart/set-resolution.desktop" /home/runner/.config/autostart/set-resolution.desktop
 
+echo -e "${C_YELLOW}[INFO] Installing polkit rule for colord (cegah prompt auth color managed device)...${C_NC}"
+# Sesi CRD tidak punya seat logind -> polkit menganggapnya bukan sesi lokal,
+# jadi policy colord allow_active=yes jatuh ke allow_any=auth_admin dan
+# csd-color memunculkan dialog autentikasi saat desktop pertama dibuka.
+sudo install -D -m 0644 -o root -g root \
+  "$REPO_ROOT/assets/cinnamon/polkit/60-crd-colord.rules" \
+  /etc/polkit-1/rules.d/60-crd-colord.rules
+sudo systemctl try-restart polkit 2>/dev/null || true
+echo -e "${C_GREEN}[OK] Polkit rule colord terpasang untuk user runner.${C_NC}"
+
 echo "------------------------------------------------------------"
 cat /home/runner/.chrome-remote-desktop-session || true
 echo "------------------------------------------------------------"

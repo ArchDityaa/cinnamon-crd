@@ -135,6 +135,20 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
   potongan baris yang salah dan gagal dengan exit code 2 (mis. `line 204:
   syntax error near unexpected token '('`).
 
+- **Dialog "Authentication is required to create a color managed device"
+  tidak lagi muncul saat pertama kali masuk desktop.** Sesi CRD dibuat
+  sebagai sesi logind tanpa seat (`Seat` kosong), sehingga polkit menilai
+  sesi bukan lokal (`subject.local = false`). Policy bawaan colord
+  (`allow_active=yes` untuk `org.freedesktop.color-manager.create-device`)
+  pun jatuh ke `allow_any=auth_admin`, lalu `csd-color` memicu dialog
+  autentikasi saat mendaftarkan display `DUMMY0`. Workflow kini memasang
+  aturan polkit `assets/cinnamon/polkit/60-crd-colord.rules` di
+  `/etc/polkit-1/rules.d/` (lewat
+  `scripts/cinnamon/10-configure-crd-cinnamon-session.sh`) yang mengizinkan
+  user `runner` memakai action `org.freedesktop.color-manager.*` tanpa
+  dialog, me-restart `polkit`, dan memverifikasinya di
+  `scripts/cinnamon/19-verify-installation.sh`.
+
 - **Instalasi Chrome Remote Desktop di Ubuntu 24.04 (noble) kini berhasil
   dengan `libxtst6` dari Ubuntu 26.04 (issue #18).** CRD 159 mensyaratkan
   `libxtst6 >= 2:1.2.5`, sedangkan noble hanya menyediakan `2:1.2.3`.
