@@ -92,8 +92,6 @@ sudo NEEDRESTART_MODE=l DEBIAN_FRONTEND=noninteractive apt-get install -y \
   libvirt-clients \
   virtinst \
   celluloid \
-  mvp \
-  mission-center \
   baobab \
   flameshot \
   copyq \
