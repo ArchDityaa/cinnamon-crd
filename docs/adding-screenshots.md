@@ -9,7 +9,7 @@ Desktop dan memasukkannya ke repo.
 
 ## 1. Ambil screenshot di dalam sesi CRD
 
-Semua perintah dijalankan di terminal sesi desktop (Cinnamon 26 / GNOME):
+Semua perintah dijalankan di terminal sesi desktop Cinnamon 26:
 
 | Cara | Perintah / tombol |
 |---|---|
@@ -17,7 +17,7 @@ Semua perintah dijalankan di terminal sesi desktop (Cinnamon 26 / GNOME):
 | GUI | Tekan <kbd>Super</kbd> → cari **Screenshot** |
 | Terminal | `gnome-screenshot -f ~/Pictures/desktop.png` |
 | Terminal (ImageMagick) | `import -window root ~/Pictures/desktop.png` |
-| Terminal (delay 5 dtk) | `sleep 5; gnome-screenshot -f ~/Pictures/overview.png` |
+| Terminal (delay 5 dtk) | `sleep 5; gnome-screenshot -f ~/Pictures/desktop-delay.png` |
 
 Tips untuk Cinnamon 26:
 
@@ -30,7 +30,7 @@ Tips untuk Cinnamon 26:
   tampil di setiap workspace; jendela aplikasi bisa dipindah/di-resize agar
   keduanya tetap terlihat.
 - Untuk shot Nemo + htop seperti di README: buka repo dengan
-  `nemo --no-desktop ~/work/gnome-crd/gnome-crd` lalu `Ctrl+2` (list view);
+  `nemo --no-desktop ~/work/cinnamon-crd/cinnamon-crd` lalu `Ctrl+2` (list view);
   terminal: `gnome-terminal --window --title htop -- bash -c 'htop; exec bash'`.
 - Untuk **Cinnamon Settings → Themes**: `cinnamon-settings themes`.
 - Untuk **menu aplikasi**: klik tombol menu di kiri bawah panel, tunggu menu
@@ -58,8 +58,8 @@ Cara ini tidak butuh PAT dan tidak perlu `git` sama sekali.
 ### Cara B — lewat git + GitHub CLI / Personal Access Token
 
 ```bash
-git clone https://github.com/<USER>/gnome-crd.git
-cd gnome-crd
+git clone https://github.com/<USER>/cinnamon-crd.git
+cd cinnamon-crd
 cp ~/Pictures/*.png docs/images/
 git checkout -b docs/screenshots
 git add docs/images/*.png
@@ -96,17 +96,14 @@ Gambar yang sudah terpasang di README:
 | `docs/images/cinnamon-desktop.png` | Desktop Cinnamon 26 bersih: wallpaper Catppuccin, widget Conky (kanan atas) + Cava Visualizer (kiri bawah) |
 | `docs/images/cinnamon-menu.png` | Menu aplikasi Cinnamon dengan tema Catppuccin |
 | `docs/images/cinnamon-themes.png` | Cinnamon Settings → Themes (Catppuccin Macchiato + Mauve, Zafiro Nord Dark Black) |
-| `docs/images/cinnamon-nemo.png` | Nemo menampilkan isi repo `gnome-crd` |
+| `docs/images/cinnamon-nemo.png` | Nemo menampilkan isi repo `cinnamon-crd` |
 | `docs/images/cinnamon-htop.png` | Terminal Catppuccin menjalankan `htop` di samping widget desktop |
 
-Slot lama yang belum terisi (opsional, untuk GNOME 24.04 / Wayland):
+Slot lain yang bisa ditambahkan (opsional):
 
 | Nama file | Isi yang disarankan |
 |---|---|
-| `docs/images/desktop.png` | Desktop GNOME dengan tema Catppuccin |
-| `docs/images/overview.png` | GNOME **Activities / overview** (menunjukkan animasi hidup) |
-| `docs/images/apps.png` | VS Code dan/atau Chrome sedang dipakai |
-| `docs/images/access-page.png` | Halaman `remotedesktop.google.com/access` dengan device **gnome** |
+| `docs/images/access-page.png` | Halaman `remotedesktop.google.com/access` dengan device **cinnamon** |
 | `docs/images/safe-upgrade.png` | Terminal menjalankan `sudo safe-upgrade` |
 
 Screenshot `access-page.png` diambil dari komputer lokal (bukan dari sesi), cukup

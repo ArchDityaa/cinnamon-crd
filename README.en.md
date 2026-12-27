@@ -1,20 +1,27 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="RICH LINUX — GNOME 26 Wayland on Chrome Remote Desktop" width="900">
+  <img src="docs/images/banner.svg" alt="RICH LINUX — Cinnamon 26 on Chrome Remote Desktop" width="900">
 </p>
 
 <p align="center">
-  <a href="https://github.com/ArchDityaa/gnome-crd/actions/workflows/lint.yml"><img src="https://github.com/ArchDityaa/gnome-crd/actions/workflows/lint.yml/badge.svg" alt="Lint"></a>
-  <a href="https://github.com/ArchDityaa/gnome-crd/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/runner-ubuntu--24.04%20%7C%2026.04-E95420.svg" alt="Runner: Ubuntu 24.04 and 26.04">
+  <a href="https://github.com/ArchDityaa/cinnamon-crd/actions/workflows/lint.yml"><img src="https://github.com/ArchDityaa/cinnamon-crd/actions/workflows/lint.yml/badge.svg" alt="Lint"></a>
+  <a href="https://github.com/ArchDityaa/cinnamon-crd/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/runner-ubuntu--26.04-E95420.svg" alt="Runner: Ubuntu 26.04">
   <img src="https://img.shields.io/badge/session-max%206h-orange.svg" alt="Session: max 6h">
-  <img src="https://img.shields.io/badge/desktop-GNOME-4A86CF.svg" alt="Desktop: GNOME">
   <img src="https://img.shields.io/badge/desktop-Cinnamon-7A2ECF.svg" alt="Desktop: Cinnamon">
   <img src="https://img.shields.io/badge/access-Chrome%20Remote%20Desktop-4285F4.svg" alt="Access: Chrome Remote Desktop">
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome">
 </p>
 
-Run a **full GNOME desktop** in the cloud, for free — just copy this repo.
+Run a **full Cinnamon desktop** in the cloud, for free — just copy this repo.
 Connect from your browser via Chrome Remote Desktop — nothing to install locally.
+
+> [!NOTE]
+> **This repo is Cinnamon 26 only.** The GNOME version will be available in a
+> **separate repo**. The split is intentional: GNOME (GNOME Shell, extensions,
+> Wayland) and Cinnamon (X11, Muffin, Nemo) have very different dependencies
+> and configuration, so each variant stays lean, easy to maintain, and gets its
+> own CI, docs, and release cycle — and users can pick the repo that matches
+> their desktop.
 
 > [!IMPORTANT]
 > **A private repo is still recommended; public repos are allowed with a risk
@@ -35,11 +42,6 @@ Connect from your browser via Chrome Remote Desktop — nothing to install local
 
 [Versi Bahasa Indonesia →](README.md)
 
-> ✅ **Verified on 7 November 2026:** **GNOME 26 Wayland** runs smoothly
-> through Chrome Remote Desktop — **AV1 video at ~60 fps**, PipeWire audio, and
-> working animations. Details, evidence, and caveats:
-> [**docs/wayland-crd.md**](docs/wayland-crd.md).
-
 ## Table of Contents
 
 - [Repo visibility: private recommended, public at your own risk](#repo-visibility-private-recommended-public-at-your-own-risk)
@@ -47,7 +49,6 @@ Connect from your browser via Chrome Remote Desktop — nothing to install local
 - [At a glance](#at-a-glance)
 - [What you get](#what-you-get)
 - [Desktop variants](#desktop-variants)
-- [GNOME 26 Wayland (verified)](#gnome-26-wayland-verified)
 - [Screenshots (Cinnamon 26)](#screenshots-cinnamon-26)
 - [Requirements](#requirements)
 - [Usage (5 steps)](#usage-5-steps)
@@ -142,6 +143,9 @@ Actions**:
   PBKDF2 200,000 iterations). Keep a safe copy; snapshots cannot be restored
   without it.
 
+The backup repo intentionally keeps the name `gnome-crd-session-backup` so
+existing snapshots keep working.
+
 Optional: variable `OPENCODE_STATE_REPO` (default
 `ArchDityaa/gnome-crd-session-backup`), `OPENCODE_CLI_VERSION` (pin the npm
 version), `OPENCODE_SYNC_INTERVAL` (seconds, default 300),
@@ -161,8 +165,8 @@ as before.
 
 ## Good for
 
-- Experimenting with the GNOME desktop environment (extensions, themes, layouts)
-- Testing and running GUI tools (VS Code, Chrome, virt-manager, GNOME Boxes)
+- Experimenting with the Cinnamon desktop environment (themes, applets, panel layouts)
+- Testing and running GUI tools (VS Code, Chrome, virt-manager)
 - Trying Linux applications in a clean, disposable environment
 - Learning the terminal and Linux without risking your own machine
 
@@ -182,73 +186,57 @@ as before.
 ## What you get
 
 One **Ubuntu** virtual machine (4 vCPU / 16 GB RAM) with a pre-configured
-**GNOME** or **Cinnamon** desktop, alive for up to **6 hours**, then it shuts
-down automatically. Every run is a clean environment — when it ends, it's gone.
-Runner is `ubuntu-24.04` for GNOME 24.04 and `ubuntu-26.04` for Cinnamon 26
-and GNOME 26 + CRD (Wayland BETA). Cinnamon uses 26.04 to provide the current
-Chrome Remote Desktop package dependencies.
+**Cinnamon** desktop, alive for up to **6 hours**, then it shuts down
+automatically. Every run is a clean environment — when it ends, it's gone.
+The Cinnamon 26 workflow uses the `ubuntu-26.04` runner so the current Chrome
+Remote Desktop package dependencies are available.
 
 | Pre-installed | Notes |
 |---|---|
-| **GNOME Desktop** | Full `ubuntu` GNOME session (not XFCE) — `GNOME 24.04` workflow |
 | **Cinnamon Desktop** | Cinnamon 6.4 X11 + Nemo + Muffin — `Cinnamon 26` workflow |
-| **GNOME 26 Wayland (verified)** | Headless GNOME Shell 50 on Ubuntu 26.04, 1280x720 virtual monitor, AV1/~60 fps video, PipeWire audio, animations on — [details](docs/wayland-crd.md) |
 | **Google Chrome** | Ready to sign in to your Google account |
 | **VS Code** | `code` |
 | **Chrome Remote Desktop** | The main access path |
-| **virt-manager + libvirt/QEMU** | For running VMs inside (nested). GNOME also includes GNOME Boxes |
-| **Catppuccin Macchiato + Mauve** | GTK/Cinnamon Shell theme, Zafiro Nord Dark Black icons (Cinnamon 26) & Papirus icons (GNOME 24.04), cursors, JetBrainsMono Nerd Font — the Wayland BETA workflow uses the default GNOME/Ubuntu theme with **automatic dark mode** |
+| **virt-manager + libvirt/QEMU** | For running VMs inside (nested) |
+| **Catppuccin Macchiato + Mauve** | GTK/Cinnamon Shell theme, Zafiro Nord Dark Black icons, cursors, JetBrainsMono Nerd Font |
 | **Conky + Cava Visualizer** | Cinnamon 26 only: Catppuccin system-info card at the top right (clock, CPU/RAM/Swap/Disk, network, top 4 processes) and a Cava spectrum visualizer at the bottom left that keeps moving without a song (synthetic audio via FIFO) |
 | **safe-upgrade** | A drop-in replacement for `apt upgrade` that won't kill your session |
 
-Plus: timezone **Asia/Jakarta (WIB)**, auto-lock/screensaver disabled; on Cinnamon, the Lock Screen keyboard shortcut (`Ctrl+Alt+L`) is also cleared. The
-Cinnamon 26 workflow ships the Catppuccin wallpaper and full theme with a
-**clean Desktop (no application shortcuts)** plus **Conky** (top right) and
-**Cava Visualizer** (bottom left) desktop widgets that start automatically
-with the session; GNOME 24.04 ships the Catppuccin
-wallpaper, full theme, and a Safe Upgrade desktop shortcut. Only `GNOME 26 + CRD
-(Wayland BETA)` is intentionally **vanilla** — default GNOME/Ubuntu: no
-third-party themes, an empty desktop (no shortcuts), with **automatic dark mode**
-(`color-scheme='prefer-dark'` + `gtk-theme='Yaru-dark'` for legacy GTK3 apps).
-The Ubuntu wallpaper and look (Yaru + Ubuntu Sans) are set **explicitly via
-dconf** with the dark variant `ubuntu-wallpaper-d.png`; this is required because
-CRD forces GNOME Wayland sessions into `GNOME` mode, so `[schema:ubuntu]`
-overrides never apply.
+Plus: timezone **Asia/Jakarta (WIB)**, auto-lock/screensaver disabled; the Lock
+Screen keyboard shortcut (`Ctrl+Alt+L`) is also cleared. The Cinnamon 26
+workflow ships the Catppuccin wallpaper and full theme with a **clean Desktop
+(no application shortcuts)** plus **Conky** (top right) and **Cava Visualizer**
+(bottom left) desktop widgets that start automatically with the session.
 
 ### Desktop variants
 
-| | **GNOME 24.04** | **Cinnamon 26** |
-|---|---|---|
-| Workflow | `.github/workflows/gnome24.yml` | `.github/workflows/cinnamon.yml` |
-| Desktop | GNOME (`ubuntu` session, X11) | Cinnamon 6.4 (`cinnamon` session, X11) |
-| CRD device | `gnome` | `cinnamon` |
-| File manager | Nautilus | Nemo |
-| Note | Animations forced on via an extension | Animations may stay off under software rendering (llvmpipe); when active, animations are slowed 2x via `CINNAMON_SLOWDOWN_FACTOR=2`; clean Desktop with no application shortcuts |
+This repo ships **one** desktop variant:
 
-### GNOME 26 Wayland (verified)
+| | **Cinnamon 26** |
+|---|---|
+| Workflow | `.github/workflows/cinnamon.yml` |
+| Runner | `ubuntu-26.04` |
+| Desktop | Cinnamon 6.4 (`cinnamon` session, X11) |
+| CRD device | `cinnamon` |
+| File manager | Nemo |
+| Note | Animations may stay off under software rendering (llvmpipe); when active, animations are slowed 2x via `CINNAMON_SLOWDOWN_FACTOR=2`; clean Desktop with no application shortcuts |
 
-[`gnome26-wayland-beta.yml`](.github/workflows/gnome26-wayland-beta.yml) runs a
-**headless GNOME Shell 50 Wayland** session on the `ubuntu-26.04` runner with a
-`1280x720` virtual monitor and a vanilla desktop. Verified on **7 November
-2026** ([run 42378799566](https://github.com/ArchDityaa/gnome-crd/actions/runs/42378799566)):
+### GNOME version (separate repo)
 
-- **AV1 video at ~60 fps** (adaptive to client/network),
-- **audio** through the CRD PipeWire instance,
-- **animations** enabled despite software rendering,
-- keyboard/mouse input via Mutter RemoteDesktop/EI,
-- **performance tuning** at job start: sysctl (swappiness=10, cache pressure=50,
-  lowered dirty ratios, netdev_max_backlog=2000) and `irqbalance` enabled for
-  interrupt distribution across 4 CPU cores — no restart, safe for CRD process.
-  Details & how to revert: **[docs/performance.md](docs/performance.md)**.
+The GNOME version is **no longer in this repo** and will be available in a
+**separate repo** (a link will be added once that repo is ready). The reasons:
 
-CRD's Wayland mode is still **experimental upstream**. If the screen goes
-blank, wait 1–2 minutes and reconnect — the watchdog restarts the host
-automatically. Full guide, architecture, and troubleshooting:
-**[docs/wayland-crd.md](docs/wayland-crd.md)**.
+- **Different dependencies:** GNOME needs GNOME Shell, extensions, and its own
+  dconf/schemas; Cinnamon uses Cinnamon Shell, Muffin, Nemo, and its own GTK
+  ecosystem.
+- **Leaner, focused repo:** workflows, scripts, assets, and docs cover a single
+  desktop, so they are easier to read and maintain.
+- **Independent CI and releases:** each variant has its own testing and update
+  cycle without affecting the other.
+- **Clear choice for users:** just pick the repo that matches your desktop.
 
-GNOME 24.04 runs on `ubuntu-24.04`; Cinnamon 26 and GNOME 26 Wayland run on
-`ubuntu-26.04`. User `runner` and the web authorization flow are the same.
-Pick either workflow when you run Actions.
+The Cinnamon 26 workflow runs on `ubuntu-26.04`. User `runner` and the web
+authorization flow stay the same.
 
 ---
 
@@ -273,7 +261,7 @@ Pick either workflow when you run Actions.
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/images/cinnamon-nemo.png" alt="Nemo showing the gnome-crd repository" width="400"><br>
+      <img src="docs/images/cinnamon-nemo.png" alt="Nemo showing the cinnamon-crd repository" width="400"><br>
       <sub>Nemo (file manager)</sub>
     </td>
     <td align="center" width="50%">
@@ -328,7 +316,7 @@ seconds if the secret is missing (the default PIN `123456` is rejected).
 Skip this and the run fails fast — no installation time wasted.
 
 1. Open the **Actions** tab in your repo.
-2. Select **GNOME 24.04** (or **GNOME 26 + CRD (Wayland BETA)**) or **Cinnamon 26** in the left sidebar.
+2. Select **Cinnamon 26** in the left sidebar.
 3. Click **Run workflow** (top right). **Public repo:** tick
    **`confirm_public`** first — without it the workflow stops with a
    confirmation error.
@@ -396,45 +384,40 @@ Once the log shows:
 [OK] CHROME REMOTE DESKTOP READY
 ```
 
-open <https://remotedesktop.google.com/access>, pick the device named **gnome**
-(GNOME workflow) or **cinnamon** (Cinnamon workflow), and enter the PIN.
+open <https://remotedesktop.google.com/access>, pick the device named
+**cinnamon**, and enter the PIN.
 
 | | |
 |---|---|
 | **User** | `runner` (passwordless sudo; random OS password per run) |
 | **PIN** | `123456` (or your `CRD_PIN` secret) |
-| **Device** | `gnome` / `cinnamon` (depending on the workflow) |
+| **Device** | `cinnamon` |
 | **Duration** | up to ~6 hours, then the VM is shut down automatically |
 
-> The legacy **`gnome.yml`** workflow was **removed** from the repo. All active
-> workflows (`gnome24.yml`, `cinnamon.yml`, `gnome26-wayland-beta.yml`) use the
-> web authorization flow: get the CRD command **after** the desktop is ready,
-> then paste it into the form.
+> The **`cinnamon.yml`** workflow uses the web authorization flow: get the CRD
+> command **after** the desktop is ready, then paste it into the form. The
+> GNOME version has moved to a separate repo.
 
 ---
 
 ## After you connect
 
 - **Terminal:** press <kbd>Super</kbd> → search *Terminal*, or use the panel/dash icon.
-- **File manager:** Nautilus on GNOME, **Nemo** on Cinnamon.
+- **File manager:** **Nemo** on Cinnamon.
 - **Upgrade packages safely:**
 
   ```bash
   sudo safe-upgrade
   ```
 
-  A **Safe Upgrade** shortcut on the Desktop is only included in the GNOME
-  24.04 workflow; Cinnamon 26 and Wayland BETA intentionally keep the Desktop
-  clean with no shortcuts. **Do not** run plain `sudo apt upgrade -y` — it can
+  The Cinnamon 26 Desktop is intentionally clean with no application shortcuts
+  (including Safe Upgrade). **Do not** run plain `sudo apt upgrade -y` — it can
   restart Chrome Remote Desktop and drop your session.
-- **Run VMs (KVM):** use `virt-manager` (both variants), or **GNOME Boxes** on
-  GNOME. x86 runners have KVM, so VMs run with hardware acceleration.
-- **Theme:** Catppuccin Macchiato (Mauve) is already active on the GNOME 24.04
-  & Cinnamon 26 workflows (Wayland BETA uses the default GNOME/Ubuntu theme
-  with **automatic dark mode** — `prefer-dark` + `Yaru-dark`, managed via the
-  dconf file `/etc/dconf/db/local.d/97-crd-dark-mode`). On
-  Cinnamon, change it via **Themes** → *Desktop*; if `cinnamon.css` misbehaves,
-  restore the built-in theme with `gsettings set org.cinnamon.theme name ''`.
+- **Run VMs (KVM):** `virt-manager`. x86 runners have KVM, so VMs run with
+  hardware acceleration.
+- **Theme:** Catppuccin Macchiato (Mauve) is already active. Change it via
+  **Themes** → *Desktop*; if `cinnamon.css` misbehaves, restore the built-in
+  theme with `gsettings set org.cinnamon.theme name ''`.
 - **Desktop widgets (Cinnamon 26):** the **Conky** card at the top right shows a
   large clock, date + uptime, host@kernel, CPU/RAM/Swap/Disk bars, network
   speed, and the top 4 processes. The **Cava** visualizer at the bottom left
@@ -515,22 +498,18 @@ open <https://remotedesktop.google.com/access>, pick the device named **gnome**
 | Submit rejected "Terlalu banyak percobaan"/"Batas percobaan" | You are on a public repo: submissions are rate-limited (10/min) and capped at 3 per run. Wait ~1 minute, or re-run the workflow. |
 | Workflow stops with "Mode publik menuntut CRD_PIN non-default" | A public repo rejects the `123456` PIN. Create the **`CRD_PIN`** secret (min. 6 digits, not 123456) under **Settings → Secrets and variables → Actions**, then re-run. |
 | The authorization window expired | The workflow stops. Re-run it; the `.deb` cache makes installation much faster. |
-| GNOME 26 Wayland: blank screen after connecting | The CRD host can crash during an EI reconnect (`gnome_remote_desktop_session.cc:319`). Wait 1–2 minutes and reconnect; the watchdog restarts the host automatically. If it persists, see [troubleshooting #15](docs/troubleshooting.md#15-wayland-layar-hitamblank-setelah-connect) or use GNOME 24.04. |
-| GNOME 26 Wayland: no audio | Enable audio in the CRD client and check the volume; see [troubleshooting #16](docs/troubleshooting.md#16-audio-tidak-terdengar-di-wayland). |
 | Device not shown in Remote Access | Wait until the log shows `[OK] CHROME REMOTE DESKTOP READY`. If it's still missing, refresh the page and check `systemctl status chrome-remote-desktop@runner`. |
 | Session drops while updating packages | You used plain `apt upgrade`. Use `sudo safe-upgrade`. |
-| Odd resolution / small screen | Cinnamon 26 uses `1024x768` (4:3, matching the user's environment); GNOME 24.04 & GNOME 26 Wayland use `1280x720` (16:9). X11 variants register the mode via `xrandr`/RandR, Wayland uses a virtual monitor. Adjust via *Settings → Displays*. |
-| `virt-manager`: libvirt "Permission denied" | Log out and back in to the desktop session, or run VMs via GNOME Boxes (GNOME variant). |
-| GNOME Boxes: **"No KVM!"** when creating a VM | Ubuntu 26.04 patches libvirt's default URI to `qemu:///system` (LP #2027838), while Boxes runs `virsh capabilities` without `-c`. The workflow writes `~/.config/libvirt/libvirt.conf` (`uri_default = "qemu:///session"`); see [troubleshooting #9](docs/troubleshooting.md#9-virt-manager--gnome-boxes-bermasalah). |
+| Odd resolution / small screen | Cinnamon 26 uses `1024x768` (4:3, matching the user's environment). The X11 variant registers the mode via `xrandr`/RandR. Adjust via *Settings → Displays*. |
+| `virt-manager`: libvirt "Permission denied" | Log out and back in to the desktop session, or restart `chrome-remote-desktop@runner`. |
 | Cinnamon: black screen after connecting | Try the `cinnamon2d` fallback: change the `exec` line in `~/.chrome-remote-desktop-session` to `exec /usr/bin/cinnamon-session --session cinnamon2d`, then restart `chrome-remote-desktop@runner`. |
 | Cinnamon: animations don't run | This can happen when Cinnamon detects software rendering (llvmpipe) and disables effects. When animations are active, the workflow slows them 2x via `CINNAMON_SLOWDOWN_FACTOR=2`. |
 | `Cannot access KVM` | KVM is available on x86 runners. Check `ls -l /dev/kvm`; if it exists but still fails, open an issue with the run log. |
 
 Full guide: [`docs/troubleshooting.md`](docs/troubleshooting.md) ·
 FAQ: [`docs/faq.md`](docs/faq.md) ·
-Wayland documentation: [`docs/wayland-crd.md`](docs/wayland-crd.md) ·
 How to add screenshots: [`docs/adding-screenshots.md`](docs/adding-screenshots.md) ·
-Development guide: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
+Development guide: [**Wiki**](https://github.com/ArchDityaa/cinnamon-crd/wiki)
 
 ---
 
@@ -540,18 +519,13 @@ Development guide: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 .
 ├── .github/
 │   ├── workflows/
-│   │   ├── gnome24.yml          # main GNOME workflow (Ubuntu 24.04, X11)
 │   │   ├── cinnamon.yml         # Cinnamon 26 workflow (X11, device 'cinnamon')
-│   │   ├── gnome26-wayland-beta.yml # GNOME 26 Wayland (verified; upstream BETA)
 │   │   └── lint.yml             # CI: actionlint + yamllint + shellcheck
 │   ├── ISSUE_TEMPLATE/
 │   └── dependabot.yml
 ├── scripts/
-│   ├── gnome24/                 # one script per GNOME 24.04 workflow step
 │   ├── cinnamon/                # one script per Cinnamon 26 workflow step
 │   │                            # (+ cava-visualizer.py: desktop visualizer)
-│   ├── wayland/                 # one script per GNOME 26 Wayland workflow step
-│   │   └── lib/logging.sh       # logging helper for every Wayland step
 │   ├── crd-web-auth.py          # auth form server (header token + E2E + status)
 │   ├── lib/
 │   │   ├── crd-tunnel.sh        # bash wrapper for tunnel-manager
@@ -560,18 +534,10 @@ Development guide: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 │   │   └── tunnel_verify.py     # DNS + HTTPS + nonce health verification
 │   └── safe-upgrade.sh          # session-safe upgrade helper
 ├── assets/
-│   ├── gnome24/                 # apt pins, dconf, .desktop, session, extension
-│   ├── cinnamon/                # apt pins, dconf, .desktop, session, autostart,
-│   │                            # conky/ + cava/ (desktop widgets)
-│   └── wayland/                 # apt pins, dconf, systemd units, extension
+│   └── cinnamon/                # apt pins, dconf, .desktop, session, autostart,
+│                                # conky/ + cava/ (desktop widgets)
 ├── docs/
-│   ├── images/banner.svg
-│   ├── images/archdityaa.png
-│   ├── images/badges/            # social icons (Simple Icons, CC0)
-│   ├── images/workflow-id.svg
-│   ├── images/workflow-en.svg
-│   ├── images/wayland-proof-2026-11-07.png
-│   ├── wayland-crd.md
+│   ├── images/                  # banner, workflow flow, Cinnamon 26 screenshots, badges
 │   ├── adding-screenshots.md
 │   ├── troubleshooting.md
 │   └── faq.md
@@ -582,11 +548,10 @@ Development guide: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 └── LICENSE
 ```
 
-Every substantive workflow `run:` block simply calls one script under `scripts/<workflow>/`
-(strict 1:1 extraction, no shared step scripts across variants). Static content
-such as apt pins, dconf, `.desktop` files, session templates, systemd units and
-the GNOME Shell extension lives in `assets/<workflow>/`, keeping the YAML short
-and readable.
+Every substantive workflow `run:` block simply calls one script under `scripts/cinnamon/`
+(strict 1:1 extraction). Static content such as apt pins, dconf, `.desktop`
+files, session templates, and desktop widget assets lives in `assets/cinnamon/`,
+keeping the YAML short and readable.
 
 ---
 
@@ -604,7 +569,7 @@ yamllint .
 # shellcheck reads the repo rules from .shellcheckrc (SC2016/SC2034/SC2012
 # are intentional); -x follows sourced files.
 find scripts assets -name '*.sh' -print0 | xargs -0 shellcheck -x
-python3 -m py_compile scripts/crd-web-auth.py scripts/lib/*.py scripts/wayland/*.py
+python3 -m py_compile scripts/crd-web-auth.py scripts/cinnamon/cava-visualizer.py scripts/lib/*.py
 python3 -m unittest discover -s tests -v
 # actionlint: https://github.com/rhysd/actionlint
 actionlint -ignore SC2016 -ignore SC2034 -ignore SC2012 \
@@ -617,7 +582,6 @@ actionlint -ignore SC2016 -ignore SC2034 -ignore SC2012 \
 
 - [Catppuccin](https://github.com/catppuccin) — GTK theme, cursors, terminal, wallpaper
 - [Zafiro Nord Dark](https://github.com/zayronxio/Zafiro-Nord-Dark) — Cinnamon 26 icon theme
-- [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) — GNOME 24.04 icon theme
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) — JetBrainsMono
 - Google Chrome Remote Desktop
 - [Simple Icons](https://simpleicons.org/) — social icons (CC0)

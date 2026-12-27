@@ -1,5 +1,5 @@
 name: Bug report
-description: Laporkan masalah pada workflow GNOME 24.04 / GNOME 26 Wayland / Cinnamon 26 (desktop + CRD)
+description: Laporkan masalah pada workflow Cinnamon 26 (desktop + CRD)
 title: "[Bug] "
 labels: ["bug"]
 body:
@@ -10,14 +10,16 @@ body:
         (mengandung token di fragmen `#`), kunci E2E, kode OAuth (`--code=...`),
         atau PIN Anda. Cukup tempelkan potongan LOG yang relevan.
 
-  - type: dropdown
+        > Repo ini khusus **Cinnamon 26**. Untuk versi GNOME, laporkan di repo
+        > GNOME terpisah.
+
+  - type: input
     id: desktop
     attributes:
       label: Varian desktop
-      options:
-        - GNOME 24.04 (gnome24.yml)
-        - Cinnamon 26 (cinnamon.yml)
-        - GNOME 26 + CRD Wayland BETA (gnome26-wayland-beta.yml)
+      description: Repo ini hanya menyediakan workflow Cinnamon 26.
+      placeholder: "Cinnamon 26 (cinnamon.yml)"
+      value: "Cinnamon 26 (cinnamon.yml)"
     validations:
       required: true
 

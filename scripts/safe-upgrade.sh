@@ -4,8 +4,8 @@
 #
 # Kenapa script ini ada?
 # `sudo apt upgrade -y` polos bisa men-restart chrome-remote-desktop@runner,
-# gnome-shell, systemd, atau Xorg. Kalau itu terjadi, sesi CRD langsung putus
-# dan sering tidak bisa kembali (kecuali re-run workflow dari nol).
+# cinnamon-session, systemd, atau Xorg. Kalau itu terjadi, sesi CRD langsung
+# putus dan sering tidak bisa kembali (kecuali re-run workflow dari nol).
 #
 # Script ini menjalankan apt upgrade dengan setting yang membuat service
 # tidak di-restart otomatis:

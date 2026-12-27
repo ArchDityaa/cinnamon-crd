@@ -62,13 +62,13 @@ dengan *production, testing, deployment, atau publication* sebuah proyek
 software. Repo ini ditujukan untuk **eksperimen dan pengujian tools**. Pelanggaran
 dapat menyebabkan akun Anda dibatasi.
 
-## Kenapa GNOME/Cinnamon, bukan XFCE/Mate?
+## Kenapa Cinnamon, bukan GNOME/XFCE?
 
-Repo ini menyediakan tiga varian desktop: **GNOME 24.04**, **Cinnamon 26**, dan
-**GNOME 26 + CRD (Wayland BETA)**. Masing-masing punya workflow terpisah dan
-berbagi `scripts/` yang sama. Cinnamon dipilih sebagai alternatif ringan
-berbasis X11 (Cinnamon 6.4, Muffin, Nemo), sementara GNOME tetap varian utama.
-Struktur ini memudahkan penambahan desktop environment lain nanti.
+Repo ini khusus **Cinnamon 26**: desktop X11 berbasis Cinnamon 6.4 (Muffin,
+Nemo) yang ringan dan stabil untuk Chrome Remote Desktop. Versi **GNOME** akan
+tersedia di **repo terpisah** karena dependensi dan konfigurasinya berbeda
+jauh (GNOME Shell, ekstensi, Wayland) — dipisah agar tiap repo fokus, ringan,
+dan punya CI serta rilis sendiri. Desktop lain (XFCE/Mate) tidak disediakan.
 
 ## Bisa install software sendiri di dalam sesi?
 
@@ -92,12 +92,12 @@ Kalau tidak diisi, PIN default `123456`. **Di repo publik, secret ini wajib dan
 PIN `123456` ditolak** — validasi fail-fast di awal job menggagalkan run dalam
 hitungan detik bila secret belum ada atau masih default.
 
-## Kenapa nama device-nya "gnome" / "cinnamon"?
+## Kenapa nama device-nya "cinnamon"?
 
-Workflow sengaja meng-override `--name` menjadi `gnome` (varian GNOME) atau
-`cinnamon` (varian Cinnamon) supaya mudah dikenali di daftar perangkat Remote
-Access. Kalau tidak, namanya akan berupa hostname acak milik runner. Nama device
-dapat diubah lewat environment `CRD_WEB_DEVICE` pada step otorisasi.
+Workflow meng-override `--name` menjadi `cinnamon` supaya mudah dikenali di
+daftar perangkat Remote Access. Kalau tidak, namanya akan berupa hostname acak
+milik runner. Nama device dapat diubah lewat environment `CRD_WEB_DEVICE` pada
+step otorisasi.
 
 ## Kenapa kode auth baru diminta setelah desktop siap?
 
@@ -109,10 +109,9 @@ Workflow baru menunggu desktop siap, lalu menampilkan **form web**. Anda baru
 membuat kode setelah itu, lalu langsung paste ke form. Dengan begitu kode segar
 saat dipakai.
 
-## Bagaimana cara authorize di workflow GNOME 24.04 / Wayland BETA / Cinnamon 26?
+## Bagaimana cara authorize di workflow Cinnamon 26?
 
-1. Jalankan salah satu workflow (**GNOME 24.04**, **GNOME 26 + CRD (Wayland
-   BETA)**, atau **Cinnamon 26**) tanpa input auth.
+1. Jalankan workflow **Cinnamon 26** tanpa input auth.
 2. Tunggu sampai log menampilkan `[OK] FORM OTORISASI SIAP` (±20–40 menit).
 3. Buka URL form dari log atau **Job Summary**, lalu salin **kunci E2E**
    (`XXXX-XXXX-XXXX-XXXX`) dari log/Summary yang sama.
@@ -121,8 +120,7 @@ saat dipakai.
 5. Copy **seluruh** perintah **Debian Linux**, paste ke form, masukkan kunci
    E2E, lalu submit.
 6. Setelah `[OK] CHROME REMOTE DESKTOP READY`, buka
-   <https://remotedesktop.google.com/access> dan pilih device `gnome` atau
-   `cinnamon` sesuai workflow.
+   <https://remotedesktop.google.com/access> dan pilih device `cinnamon`.
 
 ## Fitur apa saja yang ada di form web?
 
@@ -221,13 +219,11 @@ Bisa, jalankan workflow beberapa kali. Tapi perhatikan batas bersamaan akun
 GitHub dan pastikan sumber daya runner mencukupi. Setiap run adalah mesin
 terpisah.
 
-## Kenapa resolusi terkunci (1280x720 / 1024x768)?
+## Kenapa resolusi terkunci (1024x768)?
 
-Cinnamon 26 memakai resolusi `1024x768` (4:3, mengikuti lingkungan pengguna),
-sedangkan varian GNOME (24.04 & 26 Wayland) memakai `1280x720` (16:9). Varian
-X11 mendaftarkan mode ini lewat `xrandr`/RandR pada sesi CRD headless lalu
-menerapkannya, sehingga tetap konsisten saat shell di-reload. Workflow Wayland
-BETA memakai virtual monitor `1280x720` langsung di GNOME Shell. Ubah lewat
+Cinnamon 26 memakai resolusi `1024x768` (4:3, mengikuti lingkungan pengguna).
+Varian X11 mendaftarkan mode ini lewat `xrandr`/RandR pada sesi CRD headless
+lalu menerapkannya, sehingga tetap konsisten saat shell di-reload. Ubah lewat
 **Settings → Displays** untuk kebutuhan sementara.
 
 ## Bagaimana memperbarui private copy saya dengan perbaikan terbaru?
@@ -236,7 +232,7 @@ Private copy tidak menerima update otomatis. Tarik perubahan dari repo sumber
 secara manual, misalnya:
 
 ```bash
-git remote add upstream https://github.com/ArchDityaa/gnome-crd.git
+git remote add upstream https://github.com/ArchDityaa/cinnamon-crd.git
 git fetch upstream
 git merge upstream/main
 ```
@@ -245,23 +241,19 @@ Perubahan pada `.github/workflows/` dan `scripts/` akan ikut masuk.
 
 ## Kenapa build pertama lama?
 
-Karena harus mengunduh dan memasang desktop (GNOME atau Cinnamon), Chrome, VS
-Code, CRD, theme, dan font (beberapa GB). Setelah run pertama, cache `.deb`
-tersimpan sehingga run berikutnya (dan re-run) jauh lebih cepat.
+Karena harus mengunduh dan memasang desktop Cinnamon, Chrome, VS Code, CRD,
+tema, dan font (beberapa GB). Setelah run pertama, cache `.deb` tersimpan
+sehingga run berikutnya (dan re-run) jauh lebih cepat.
 
 ## Apa beda antar workflow?
 
-- **`gnome24.yml` (GNOME 24.04)** — varian utama, runner `ubuntu-24.04`, sesi
-  GNOME X11, form otorisasi web setelah desktop siap, device `gnome`, tema
-  Catppuccin + wallpaper + shortcut Safe Upgrade di Desktop.
-- **`cinnamon.yml` (Cinnamon 26)** — runner `ubuntu-26.04`, Cinnamon 6.4 X11 +
-  Nemo + Muffin, form otorisasi web yang sama, device `cinnamon`, tema
-  Catppuccin + ikon Zafiro Nord Dark Black + wallpaper, Desktop bersih tanpa
-  shortcut aplikasi.
-- **`gnome26-wayland-beta.yml` (GNOME 26 + CRD, Wayland BETA)** — eksperimental,
-  runner `ubuntu-26.04`, GNOME Shell Wayland headless, desktop **vanilla**
-  (tanpa tema/shortcut, wallpaper default), virtual monitor 1280x720.
-- Alur lama `gnome.yml` sudah **dihapus** dari repo.
+- **`cinnamon.yml` (Cinnamon 26)** — satu-satunya workflow desktop di repo ini.
+  Runner `ubuntu-26.04`, Cinnamon 6.4 X11 + Nemo + Muffin, form otorisasi web
+  setelah desktop siap, device `cinnamon`, tema Catppuccin + ikon Zafiro Nord
+  Dark Black + wallpaper, Desktop bersih tanpa shortcut aplikasi, plus widget
+  Conky + Cava Visualizer.
+- **`lint.yml` (Lint)** — validasi CI untuk YAML, workflow, shell, dan Python.
+- Versi **GNOME** dipindahkan ke repo terpisah.
 
 ## Kenapa animasi Cinnamon tidak muncul di sesi CRD?
 
@@ -283,56 +275,26 @@ rendering eksplisit dan lebih toleran terhadap driver virtual.
 
 ## Apakah bisa diakses lewat VNC/RDP, bukan Chrome Remote Desktop?
 
-Bisa, tapi tidak disiapkan oleh repo ini secara default. Sesi desktop (GNOME atau
-Cinnamon) sudah berjalan X11 headless; Anda tinggal memasang `x11vnc`/`tigervnc`
-di dalam sesi dan meneruskan portnya lewat tunnel. Di luar cakupan repo ini.
+Bisa, tapi tidak disiapkan oleh repo ini secara default. Sesi Cinnamon sudah
+berjalan X11 headless; Anda tinggal memasang `x11vnc`/`tigervnc` di dalam sesi
+dan meneruskan portnya lewat tunnel. Di luar cakupan repo ini.
 
 ## Sesi saya putus saat menjalankan `apt upgrade`, kenapa?
 
 `apt upgrade` memicu needrestart yang me-restart `chrome-remote-desktop@runner`
-dan/atau `gnome-shell`/`cinnamon`. Gunakan `sudo safe-upgrade` (sudah dipasang;
-shortcut Desktop hanya ada di workflow GNOME 24.04, Cinnamon 26 & Wayland BETA
-bersih tanpa shortcut) yang mencegah restart otomatis.
-
-## Apakah GNOME 26 Wayland benar-benar bisa diakses lewat Chrome Remote Desktop?
-
-Ya. Pada **7 November 2026** sesi GNOME Shell 50.1 Wayland headless di Ubuntu
-26.04 berhasil diakses lewat Chrome Remote Desktop 157 dengan video **AV1
-±60 fps**, audio PipeWire, input keyboard/mouse, dan animasi aktif. Bukti dan
-detail lengkap ada di [`docs/wayland-crd.md`](wayland-crd.md).
-
-Catatan: mode Wayland CRD masih **eksperimental di upstream**. Jika layar
-sempat blank (host crash saat EI reconnect), tunggu 1–2 menit lalu reconnect —
-workflow me-restart host otomatis. Kalau butuh jalur yang sudah lama stabil,
-gunakan workflow **GNOME 24.04 (X11)**.
+dan/atau `cinnamon-session`. Gunakan `sudo safe-upgrade` (sudah dipasang;
+jalankan dari terminal — Desktop Cinnamon 26 sengaja bersih tanpa shortcut)
+yang mencegah restart otomatis.
 
 ## Codec video apa yang dipakai — selalu AV1 dan 60 fps?
 
 CRD menegosiasikan codec dan frame rate secara **adaptif**. Pada sesi uji
-teramati **AV1 ±60 fps** di Wi-Fi 5G. Jika klien/CPU tidak mendukung AV1, CRD
-memakai codec lain yang tersedia (mis. VP8/VP9/H.264). Fps dipengaruhi jaringan,
-kemampuan decode klien, resolusi 1280x720, dan beban CPU runner (software
+Cinnamon 26 teramati video lancar, dan CRD akan memilih codec yang tersedia
+(mis. AV1, VP8/VP9, atau H.264) sesuai kemampuan klien/jaringan. Fps
+dipengaruhi jaringan, kemampuan decode klien, dan beban CPU runner (software
 rendering).
 
 ## Apakah audio ikut lewat Chrome Remote Desktop?
 
-Ya, audio memakai instance PipeWire milik CRD (`crd_audio`). Aplikasi di sesi
-GNOME mengirim audio ke sink `chrome_remote_desktop_session`, lalu CRD
-meneruskannya lewat WebRTC. Pastikan ikon audio di klien CRD tidak mute dan
-volume desktop tidak 0. Cara cek ada di
-[troubleshooting #16](troubleshooting.md#16-audio-tidak-terdengar-di-wayland).
-
-## Kenapa layar GNOME 26 Wayland sempat blank?
-
-Chrome Remote Desktop dapat berhenti dengan fatal error saat sesi EI Mutter
-hilang:
-
-```
-FATAL remoting/host/linux/gnome_remote_desktop_session.cc:319
-Failed to reconnect to EI session
-```
-
-Workflow memitigasi dengan memantau crash dump dan me-restart
-`chrome-remote-desktop@runner`. Jika layar blank: tunggu 1–2 menit, reconnect,
-atau jalankan ulang. Detail di
-[troubleshooting #15](troubleshooting.md#15-wayland-layar-hitamblank-setelah-connect).
+Ya, audio dikirim CRD dari sesi desktop ke klien. Pastikan ikon audio di klien
+CRD tidak mute dan volume desktop tidak 0.

@@ -8,7 +8,7 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
 C_CYAN='\033[1;36m'; C_GREEN='\033[1;32m'; C_YELLOW='\033[1;33m'; C_NC='\033[0m'
 
 # X11 sesi Cinnamon dijalankan CRD sebagai child process (bukan unit
-# systemd user seperti gnome-shell di varian GNOME). Jadi yang dipantau:
+# systemd user). Jadi yang dipantau:
 #   1. service chrome-remote-desktop@runner (host CRD);
 #   2. proses `cinnamon` (Muffin/compositor) dan `cinnamon-session-binary`;
 #   3. crash dump host CRD di crashpad (host bisa crash walau service

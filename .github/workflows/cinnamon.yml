@@ -8,8 +8,7 @@ name: Cinnamon 26
 #
 #  Kenapa Cinnamon:
 #    - Cinnamon 6.4 masih mendukung sesi X11, jalur yang paling stabil untuk
-#      Chrome Remote Desktop. GNOME 50 di Ubuntu 26.04 sudah Wayland-only,
-#      sehingga varian GNOME X11 tidak bisa dipakai di sana.
+#      Chrome Remote Desktop.
 #    - Ringan, familiar, dan tetap bisa memakai tema Catppuccin (GTK + shell).
 #
 #  VISIBILITAS REPO — PRIVATE DISARANKAN, PUBLIK DENGAN KONFIRMASI:
@@ -218,7 +217,7 @@ jobs:
       - name: Sync apt cache for GitHub save
         run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/09-sync-apt-cache-for-github-save.sh"
 
-      # Simpan cache SEKARANG, saat .deb berukuran besar (GNOME, Chrome,
+      # Simpan cache SEKARANG, saat .deb berukuran besar (Cinnamon, Chrome,
       # VS Code, Chrome Remote Desktop) sudah ada di
       # /var/cache/apt/archives. Diletakkan SEBELUM authorize sengaja:
       # `if: always()` tetap menyimpan cache walau step sebelumnya gagal,
@@ -239,12 +238,11 @@ jobs:
       # ============================================================
       # CONFIGURE CINNAMON SESSION (CRD HEADLESS, X11, DIRECT EXEC)
       #
-      # Pelajaran dari workflow GNOME: jangan memakai /etc/X11/Xsession atau
-      # display manager. CRD sudah menyediakan Xorg + DISPLAY + XAUTHORITY,
-      # jadi jalankan cinnamon-session langsung via absolute path.
+      # Jangan memakai /etc/X11/Xsession atau display manager: CRD sudah
+      # menyediakan Xorg + DISPLAY + XAUTHORITY, jadi jalankan cinnamon-session
+      # langsung via absolute path.
       #
-      # Cinnamon 6.4 masih mendukung X11 (cinnamon.session), berbeda dari
-      # GNOME 50 di Ubuntu 26.04 yang Wayland-only. Fallback cinnamon2d
+      # Cinnamon 6.4 masih mendukung X11 (cinnamon.session). Fallback cinnamon2d
       # tersedia untuk diagnosis layar hitam, tetapi tidak dipakai default
       # karena mode 2D membatasi FPS dan mematikan efek.
       # ============================================================
@@ -265,8 +263,8 @@ jobs:
       #   software_rendering = !backend.is_rendering_hardware_accelerated()
       #   animations_enabled = !software_rendering && desktop-effects-workspace
       # sehingga di CRD/llvmpipe (tanpa GPU) animasi bisa dimatikan walau
-      # enable-animations=true. Cinnamon TIDAK punya global.force_animations
-      # seperti GNOME, jadi jangan pasang ekstensi force-animations di sini.
+      # enable-animations=true. Cinnamon tidak punya global.force_animations,
+      # jadi jangan pasang ekstensi force-animations di sini.
       # Saat animasi aktif, CINNAMON_SLOWDOWN_FACTOR=2 (environment.js ->
       # St.Settings.slow_down_factor) memperlambat semua easing/Tweener 2x.
       # Preferensi tetap diset agar benar saat GPU/animasi tersedia.

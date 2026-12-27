@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Server web kecil untuk menerima perintah otorisasi Chrome Remote Desktop.
 
-Dipakai oleh `.github/workflows/gnome24.yml` (STEP 17),
-`.github/workflows/cinnamon.yml` (STEP 17), dan
-`.github/workflows/gnome26-wayland-beta.yml` (STEP 14). Workflow menjalankan
+Dipakai oleh `.github/workflows/cinnamon.yml` (STEP 18). Workflow menjalankan
 server ini di 127.0.0.1, lalu mengeksposnya
 lewat tunnel publik terverifikasi (Cloudflare Named/Tailscale bila
 dikonfigurasi, localhost.run/Pinggy/Cloudflare quick). User membuka URL publik,
@@ -33,8 +31,8 @@ Environment:
     CRD_WEB_STATE   direktori state (default: /tmp/crd-web-auth)
     CRD_WEB_PORT    port lokal (default: 8787)
     CRD_WEB_BIND    alamat bind (default: 127.0.0.1)
-    CRD_WEB_DESKTOP nama desktop di halaman form (default: GNOME)
-    CRD_WEB_DEVICE  nama device CRD yang tampil (default: gnome)
+    CRD_WEB_DESKTOP nama desktop di halaman form (default: Cinnamon)
+    CRD_WEB_DEVICE  nama device CRD yang tampil (default: cinnamon)
     CRD_WEB_PUBLIC  "true" bila repo publik: banner risiko tampil di halaman,
                     submit di-rate-limit (maks 10/menit) dan dibatasi 3x/run.
 
@@ -64,8 +62,8 @@ STATE_DIR = os.environ.get("CRD_WEB_STATE", "/tmp/crd-web-auth")
 TOKEN = os.environ.get("CRD_WEB_TOKEN", "")
 PORT = int(os.environ.get("CRD_WEB_PORT", "8787"))
 BIND = os.environ.get("CRD_WEB_BIND", "127.0.0.1")
-DESKTOP_NAME = os.environ.get("CRD_WEB_DESKTOP", "GNOME")
-DEVICE_NAME = os.environ.get("CRD_WEB_DEVICE", "gnome")
+DESKTOP_NAME = os.environ.get("CRD_WEB_DESKTOP", "Cinnamon")
+DEVICE_NAME = os.environ.get("CRD_WEB_DEVICE", "cinnamon")
 PUBLIC_MODE = os.environ.get("CRD_WEB_PUBLIC", "").strip().lower() == "true"
 E2E_KEY = os.environ.get("CRD_WEB_E2E_KEY", "")
 HEALTH_NONCE = os.environ.get("CRD_WEB_HEALTH_NONCE", "")

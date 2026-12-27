@@ -81,10 +81,7 @@ jobs:
             scripts/crd-web-auth.py \
             scripts/cinnamon/cava-visualizer.py \
             scripts/lib/tunnel_verify.py \
-            scripts/lib/tunnel-manager.py \
-            scripts/wayland/brightness.py \
-            scripts/wayland/proof-pipewire.py \
-            scripts/wayland/publish-summary.py
+            scripts/lib/tunnel-manager.py
 
       - name: python unit tests
         run: python3 -m unittest discover -s tests -v

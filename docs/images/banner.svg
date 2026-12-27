@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="RICH LINUX — GNOME 26 Wayland di Chrome Remote Desktop">
-  <title>RICH LINUX — GNOME 26 Wayland di Chrome Remote Desktop</title>
-  <desc>Banner: Ubuntu 24.04/26.04, GNOME 26 Wayland, video AV1 60 fps, audio, diakses lewat Chrome Remote Desktop.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="RICH LINUX — Cinnamon 26 di Chrome Remote Desktop">
+  <title>RICH LINUX — Cinnamon 26 di Chrome Remote Desktop</title>
+  <desc>Banner: Ubuntu 26.04, Cinnamon 26, video AV1 60 fps, audio, diakses lewat Chrome Remote Desktop.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -36,7 +36,7 @@
 
   <!-- eyebrow -->
   <text x="64" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        font-size="14" letter-spacing="2" fill="#94a3b8">UBUNTU 24.04 / 26.04 · 4 vCPU · 16 GB RAM · 6H MAX</text>
+        font-size="14" letter-spacing="2" fill="#94a3b8">UBUNTU 26.04 · 4 vCPU · 16 GB RAM · 6H MAX</text>
 
   <!-- title -->
   <text x="64" y="158" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Arial, sans-serif"
@@ -44,7 +44,7 @@
 
   <!-- subtitle -->
   <text x="64" y="200" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Arial, sans-serif"
-        font-size="24" font-weight="500"><tspan fill="#e2e8f0">GNOME 26 Wayland</tspan><tspan fill="#64748b"> · </tspan><tspan fill="#94a3b8">Chrome Remote Desktop</tspan></text>
+        font-size="24" font-weight="500"><tspan fill="#e2e8f0">Cinnamon 26</tspan><tspan fill="#64748b"> · </tspan><tspan fill="#94a3b8">Chrome Remote Desktop</tspan></text>
 
   <!-- accent -->
   <rect x="64" y="230" width="72" height="4" rx="2" fill="#6366f1"/>
@@ -52,7 +52,7 @@
   <!-- badges -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2">
     <rect x="64" y="252" width="104" height="32" rx="16" fill="#111827" stroke="#6366f1" stroke-width="1.5"/>
-    <text x="116" y="273" text-anchor="middle" fill="#c7d2fe">WAYLAND</text>
+    <text x="116" y="273" text-anchor="middle" fill="#c7d2fe">X11</text>
 
     <rect x="180" y="252" width="136" height="32" rx="16" fill="#111827" stroke="#334155" stroke-width="1.5"/>
     <text x="248" y="273" text-anchor="middle" fill="#cbd5e1">AV1 · 60 FPS</text>
@@ -67,12 +67,12 @@
   <circle cx="802" cy="82" r="5" fill="#475569"/>
   <circle cx="822" cy="82" r="5" fill="#475569"/>
   <text x="850" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        font-size="12" fill="#64748b">runner@gnome — bash</text>
+        font-size="12" fill="#64748b">runner@cinnamon — bash</text>
   <line x1="757" y1="100" x2="1215" y2="100" stroke="#1e293b" stroke-width="1.5"/>
 
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">
-    <text x="782" y="134"><tspan fill="#94a3b8">runner@gnome:~$</tspan><tspan fill="#e2e8f0"> crd --wayland</tspan></text>
-    <text x="782" y="166"><tspan fill="#818cf8">✓</tspan><tspan fill="#cbd5e1"> GNOME 26 Wayland</tspan></text>
+    <text x="782" y="134"><tspan fill="#94a3b8">runner@cinnamon:~$</tspan><tspan fill="#e2e8f0"> crd --cinnamon</tspan></text>
+    <text x="782" y="166"><tspan fill="#818cf8">✓</tspan><tspan fill="#cbd5e1"> Cinnamon 26</tspan></text>
     <text x="782" y="196"><tspan fill="#818cf8">✓</tspan><tspan fill="#cbd5e1"> AV1 · 60 fps</tspan></text>
     <text x="782" y="226"><tspan fill="#818cf8">✓</tspan><tspan fill="#cbd5e1"> audio</tspan></text>
     <g font-size="13" fill="#94a3b8" text-anchor="end">

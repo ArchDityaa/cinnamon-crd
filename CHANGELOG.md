@@ -172,6 +172,13 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ### Changed
 
+- **Repo di-rename menjadi `cinnamon-crd` dan difokuskan ke Cinnamon 26.**
+  Repo `ArchDityaa/gnome-crd` diganti nama menjadi `ArchDityaa/cinnamon-crd`;
+  README (ID/EN), badge, tautan Wiki/kloning, default form otorisasi
+  (`CRD_WEB_DESKTOP=Cinnamon`, `CRD_WEB_DEVICE=cinnamon`), komentar
+  workflow/skrip, serta dokumen lain diperbarui. Repo backup privat tetap
+  bernama `ArchDityaa/gnome-crd-session-backup` agar snapshot lama dapat
+  dipulihkan.
 - **Resolusi Cinnamon 26 disamakan ke `1024x768` (4:3).**
   `scripts/cinnamon/set-resolution.sh`, template sesi
   (`assets/cinnamon/session/chrome-remote-desktop-session.in`), komentar
@@ -219,6 +226,19 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
   `confirm_public` dan banner Job Summary kini juga menyebut kewajiban
   `CRD_PIN`; README/FAQ/troubleshooting menegaskan urutan "buat secret dulu,
   baru Run".
+
+### Removed
+
+- **Versi GNOME dihapus dari repo ini.** Workflow `gnome24.yml` dan
+  `gnome26-wayland-beta.yml`, `scripts/gnome24/`, `scripts/wayland/`,
+  `assets/gnome24/`, `assets/wayland/`, `docs/wayland-crd.md`,
+  `docs/performance.md`, dan `docs/images/wayland-proof-2026-11-07.png`
+  dihapus. Versi GNOME akan tersedia di **repo terpisah** karena dependensi
+  GNOME (GNOME Shell, ekstensi, Wayland) berbeda jauh dari Cinnamon (X11,
+  Muffin, Nemo), sehingga tiap varian lebih ringan, fokus, dan punya CI,
+  dokumentasi, serta rilis mandiri. `lint.yml`, issue template, FAQ,
+  troubleshooting, serta README (ID/EN) diperbarui dan menyebut alasan
+  pemisahan ini.
 
 ## [1.1.0] - 2026-12-04
 
