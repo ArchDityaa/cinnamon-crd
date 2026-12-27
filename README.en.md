@@ -197,11 +197,14 @@ Chrome Remote Desktop package dependencies.
 | **Chrome Remote Desktop** | The main access path |
 | **virt-manager + libvirt/QEMU** | For running VMs inside (nested). GNOME also includes GNOME Boxes |
 | **Catppuccin Macchiato + Mauve** | GTK/Cinnamon Shell theme, Zafiro Nord Dark Black icons (Cinnamon 26) & Papirus icons (GNOME 24.04), cursors, JetBrainsMono Nerd Font — the Wayland BETA workflow uses the default GNOME/Ubuntu theme with **automatic dark mode** |
+| **Conky + Cava Visualizer** | Cinnamon 26 only: Catppuccin system-info card at the top right (clock, CPU/RAM/Swap/Disk, network, top 4 processes) and a Cava spectrum visualizer at the bottom left that keeps moving without a song (synthetic audio via FIFO) |
 | **safe-upgrade** | A drop-in replacement for `apt upgrade` that won't kill your session |
 
 Plus: timezone **Asia/Jakarta (WIB)**, auto-lock/screensaver disabled; on Cinnamon, the Lock Screen keyboard shortcut (`Ctrl+Alt+L`) is also cleared. The
 Cinnamon 26 workflow ships the Catppuccin wallpaper and full theme with a
-**clean Desktop (no application shortcuts)**; GNOME 24.04 ships the Catppuccin
+**clean Desktop (no application shortcuts)** plus **Conky** (top right) and
+**Cava Visualizer** (bottom left) desktop widgets that start automatically
+with the session; GNOME 24.04 ships the Catppuccin
 wallpaper, full theme, and a Safe Upgrade desktop shortcut. Only `GNOME 26 + CRD
 (Wayland BETA)` is intentionally **vanilla** — default GNOME/Ubuntu: no
 third-party themes, an empty desktop (no shortcuts), with **automatic dark mode**
@@ -406,6 +409,13 @@ open <https://remotedesktop.google.com/access>, pick the device named **gnome**
   dconf file `/etc/dconf/db/local.d/97-crd-dark-mode`). On
   Cinnamon, change it via **Themes** → *Desktop*; if `cinnamon.css` misbehaves,
   restore the built-in theme with `gsettings set org.cinnamon.theme name ''`.
+- **Desktop widgets (Cinnamon 26):** the **Conky** card at the top right shows a
+  large clock, date + uptime, host@kernel, CPU/RAM/Swap/Disk bars, network
+  speed, and the top 4 processes. The **Cava** visualizer at the bottom left
+  shows 28 spectrum bars that keep moving using synthetic audio through a FIFO
+  — no song or audio device needed. Both autostart via `~/.config/autostart/`;
+  run them manually with `conky -d --pause=2` or
+  `~/.local/bin/cava-visualizer-start &`.
 
 ---
 
@@ -513,6 +523,7 @@ Development guide: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 ├── scripts/
 │   ├── gnome24/                 # one script per GNOME 24.04 workflow step
 │   ├── cinnamon/                # one script per Cinnamon 26 workflow step
+│   │                            # (+ cava-visualizer.py: desktop visualizer)
 │   ├── wayland/                 # one script per GNOME 26 Wayland workflow step
 │   │   └── lib/logging.sh       # logging helper for every Wayland step
 │   ├── crd-web-auth.py          # auth form server (header token + E2E + status)
@@ -524,7 +535,8 @@ Development guide: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 │   └── safe-upgrade.sh          # session-safe upgrade helper
 ├── assets/
 │   ├── gnome24/                 # apt pins, dconf, .desktop, session, extension
-│   ├── cinnamon/                # apt pins, dconf, .desktop, session, autostart
+│   ├── cinnamon/                # apt pins, dconf, .desktop, session, autostart,
+│   │                            # conky/ + cava/ (desktop widgets)
 │   └── wayland/                 # apt pins, dconf, systemd units, extension
 ├── docs/
 │   ├── images/banner.svg

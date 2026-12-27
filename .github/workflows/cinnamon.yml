@@ -315,6 +315,29 @@ jobs:
         run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/16-install-catppuccin-theme-macchiato-mauve.sh"
 
       # ============================================================
+      # INSTALL CONKY DESKTOP WIDGET (KARTU CATPPUCCIN, KANAN ATAS)
+      #
+      # Kartu info sistem (jam, tanggal, host@kernel, CPU/RAM/Swap/Disk,
+      # jaringan, 4 proses teratas) yang digambar dengan Cairo lewat Lua.
+      # Dipasang setelah tema karena memakai font JetBrainsMono Nerd Font.
+      # Autostart ~/.config/autostart/conky.desktop menjalankannya saat
+      # sesi Cinnamon dimulai oleh CRD.
+      # ============================================================
+      - name: Install Conky Desktop Widget
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/22-install-conky-widget.sh"
+
+      # ============================================================
+      # INSTALL CAVA DESKTOP VISUALIZER (KIRI BAWAH)
+      #
+      # Cava diberi audio sintetis lewat FIFO supaya bar spectrum terus
+      # bergerak walau tidak ada lagu; output raw cava digambar ulang
+      # dengan GTK3/Cairo sebagai kartu rounded senada Conky. Autostart
+      # ~/.config/autostart/cava-visualizer.desktop menjalankannya.
+      # ============================================================
+      - name: Install Cava Desktop Visualizer
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/23-install-cava-visualizer.sh"
+
+      # ============================================================
       # SET CRD PIN
       #
       # Default:

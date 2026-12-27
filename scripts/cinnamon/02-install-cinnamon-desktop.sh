@@ -108,6 +108,13 @@ sudo NEEDRESTART_MODE=l DEBIAN_FRONTEND=noninteractive apt-get install -y \
   arandr \
   gnome-tweaks \
   dconf-editor \
+  cava \
+  python3-numpy \
+  python3-gi \
+  python3-gi-cairo \
+  python3-cairo \
+  gir1.2-gtk-3.0 \
+  gir1.2-pango-1.0 \
   virt-manager
 
 sudo rm -f /etc/apt/preferences.d/99-no-snap.pref

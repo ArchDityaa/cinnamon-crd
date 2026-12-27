@@ -199,11 +199,14 @@ Chrome Remote Desktop versi terbaru tersedia.
 | **Chrome Remote Desktop** | Jalur akses utamanya |
 | **virt-manager + libvirt/QEMU** | Untuk menjalankan VM di dalamnya (nested). GNOME juga menyertakan GNOME Boxes |
 | **Catppuccin Macchiato + Mauve** | Theme GTK/Cinnamon Shell, ikon Zafiro Nord Dark Black (Cinnamon 26) & Papirus (GNOME 24.04), kursor, font JetBrainsMono Nerd Font — workflow Wayland BETA memakai tema default GNOME/Ubuntu dengan **dark mode otomatis** |
+| **Conky + Cava Visualizer** | Khusus Cinnamon 26: kartu info sistem Catppuccin di kanan atas (jam, CPU/RAM/Swap/Disk, jaringan, 4 proses teratas) dan visualizer spectrum Cava di kiri bawah yang bergerak otomatis walau tanpa lagu (audio sintetis lewat FIFO) |
 | **safe-upgrade** | Pengganti `apt upgrade` yang tidak memutus sesi |
 
 Plus: timezone **WIB (Asia/Jakarta)**, auto-lock/screensaver dimatikan; pada Cinnamon, shortcut keyboard Lock Screen (`Ctrl+Alt+L`) juga dikosongkan. Workflow
 Cinnamon 26 memakai wallpaper Catppuccin + tema lengkap dengan **Desktop bersih
-tanpa shortcut aplikasi**; GNOME 24.04 memakai wallpaper Catppuccin, tema
+tanpa shortcut aplikasi**, ditambah widget desktop **Conky** (kanan atas) dan
+**Cava Visualizer** (kiri bawah) yang otomatis berjalan saat sesi dimulai;
+GNOME 24.04 memakai wallpaper Catppuccin, tema
 lengkap, dan shortcut Safe Upgrade di Desktop. Hanya `GNOME 26 + CRD (Wayland
 BETA)` yang sengaja **vanilla** — default GNOME/Ubuntu: tanpa tema pihak ketiga,
 Desktop kosong tanpa shortcut, dengan **dark mode otomatis**
@@ -408,6 +411,13 @@ buka <https://remotedesktop.google.com/access>, pilih device bernama **gnome**
   `/etc/dconf/db/local.d/97-crd-dark-mode`). Di Cinnamon, ganti
   lewat **Themes** → *Desktop*; kalau `cinnamon.css` bermasalah, kembalikan
   tema bawaan dengan `gsettings set org.cinnamon.theme name ''`.
+- **Widget desktop (Cinnamon 26):** kartu **Conky** di kanan atas menampilkan
+  jam besar, tanggal + uptime, host@kernel, bar CPU/RAM/Swap/Disk, kecepatan
+  jaringan, dan 4 proses teratas. Visualizer **Cava** di kiri bawah menampilkan
+  28 bar spectrum yang terus bergerak memakai audio sintetis lewat FIFO — tidak
+  perlu lagu atau perangkat audio. Keduanya autostart lewat
+  `~/.config/autostart/`; jalankan manual dengan `conky -d --pause=2` atau
+  `~/.local/bin/cava-visualizer-start &`.
 
 ---
 
@@ -521,6 +531,7 @@ Panduan pengembangan: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 ├── scripts/
 │   ├── gnome24/                 # 1 skrip per step workflow GNOME 24.04
 │   ├── cinnamon/                # 1 skrip per step workflow Cinnamon 26
+│   │                            # (+ cava-visualizer.py: visualizer desktop)
 │   ├── wayland/                 # 1 skrip per step workflow GNOME 26 Wayland
 │   │   └── lib/logging.sh       # helper log untuk seluruh step Wayland
 │   ├── crd-web-auth.py          # server form otorisasi (header token + E2E + status)
@@ -532,7 +543,8 @@ Panduan pengembangan: [**Wiki**](https://github.com/ArchDityaa/gnome-crd/wiki)
 │   └── safe-upgrade.sh          # helper anti-putus-sesi
 ├── assets/
 │   ├── gnome24/                 # apt pin, dconf, .desktop, session, ekstensi
-│   ├── cinnamon/                # apt pin, dconf, .desktop, session, autostart
+│   ├── cinnamon/                # apt pin, dconf, .desktop, session, autostart,
+│   │                            # conky/ + cava/ (widget desktop)
 │   └── wayland/                 # apt pin, dconf, unit systemd, ekstensi
 ├── docs/
 │   ├── images/banner.svg

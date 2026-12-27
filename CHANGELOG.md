@@ -7,6 +7,25 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ### Added
 
+- **Cinnamon 26: widget desktop Conky + visualizer Cava (selalu aktif).**
+  Workflow Cinnamon kini memasang `cava`, `python3-numpy`, dan binding Python
+  GTK3/Pango/Cairo di `scripts/cinnamon/02-install-cinnamon-desktop.sh`, lalu
+  menjalankan dua step baru setelah tema Catppuccin:
+  - `scripts/cinnamon/22-install-conky-widget.sh` memasang
+    `assets/cinnamon/conky/conky.conf` + `draw_bg.lua` (kartu rounded
+    Catppuccin Macchiato di kanan atas: jam besar, tanggal + uptime,
+    host@kernel, bar CPU/RAM/Swap/Disk, jaringan, 4 proses teratas) dan
+    autostart `assets/cinnamon/autostart/conky.desktop`.
+  - `scripts/cinnamon/23-install-cava-visualizer.sh` memasang
+    `assets/cinnamon/cava/config`, `scripts/cinnamon/cava-visualizer.py`
+    (visualizer GTK3/Cairo 28 bar spectrum dengan audio sintetis lewat FIFO,
+    jadi selalu bergerak tanpa lagu), launcher
+    `scripts/cinnamon/cava-visualizer-start.sh`, dan autostart
+    `assets/cinnamon/autostart/cava-visualizer.desktop` di kiri bawah.
+  - `scripts/cinnamon/19-verify-installation.sh` memeriksa binary, file
+    konfigurasi/autostart, modul Python, dan proses; `lint.yml` ikut
+    mengompilasi `cava-visualizer.py`. Workflow GNOME 24.04 dan Wayland tidak
+    berubah. Dokumentasi diperbarui di `README.md` dan `README.en.md`.
 - **Cinnamon 26: persistensi sesi OpenCode antar-run (opsional, terenkripsi).**
   Workflow Cinnamon kini menginstal `@opencode/cli` via
   `scripts/cinnamon/06-install-opencode-cli.sh` dan dapat menyimpan state

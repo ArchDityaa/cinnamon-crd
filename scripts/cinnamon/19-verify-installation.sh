@@ -105,6 +105,48 @@ else
 fi
 echo "::endgroup::"
 
+echo "::group::[CHECK] Conky + Cava desktop widgets (Cinnamon)"
+echo "--- binaries ---"
+command -v conky || true
+command -v cava || true
+echo "--- files (runner) ---"
+ls -l /home/runner/.config/conky/conky.conf \
+      /home/runner/.config/conky/draw_bg.lua \
+      /home/runner/.config/cava/config \
+      /home/runner/.local/bin/cava-visualizer \
+      /home/runner/.local/bin/cava-visualizer-start \
+      /home/runner/.config/autostart/conky.desktop \
+      /home/runner/.config/autostart/cava-visualizer.desktop 2>&1 || true
+echo "--- modul Python visualizer (runner) ---"
+if sudo -u runner python3 -c '
+import numpy, cairo, gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("Pango", "1.0")
+gi.require_version("PangoCairo", "1.0")
+from gi.repository import Gtk, Gdk, Pango, PangoCairo  # noqa: F401
+' 2>/dev/null; then
+  echo -e "${C_GREEN}[OK] Modul Python visualizer (numpy, cairo, PyGObject/Gtk3/Pango) tersedia.${C_NC}"
+else
+  echo "[WARN] Modul Python visualizer belum lengkap."
+fi
+if sudo -u runner test -f /home/runner/.config/conky/conky.conf &&
+   sudo -u runner test -f /home/runner/.config/conky/draw_bg.lua &&
+   sudo -u runner test -f /home/runner/.config/cava/config &&
+   sudo -u runner test -x /home/runner/.local/bin/cava-visualizer &&
+   sudo -u runner test -x /home/runner/.local/bin/cava-visualizer-start &&
+   sudo -u runner test -f /home/runner/.config/autostart/conky.desktop &&
+   sudo -u runner test -f /home/runner/.config/autostart/cava-visualizer.desktop; then
+  echo -e "${C_GREEN}[OK] Konfigurasi + autostart Conky dan Cava visualizer terpasang.${C_NC}"
+else
+  echo "[WARN] File Conky/Cava visualizer belum lengkap."
+fi
+echo "--- proses (best-effort; sesi CRD mungkin belum/telah berjalan) ---"
+pgrep -a conky || true
+pgrep -a cava || true
+pgrep -af 'bin/cava-visualizer' | grep -v pgrep || true
+echo "::endgroup::"
+
 echo "::group::[CHECK] timezone (Asia/Jakarta)"
 cat /etc/timezone || true
 ls -l /etc/localtime || true

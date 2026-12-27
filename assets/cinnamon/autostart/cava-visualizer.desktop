@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Cava Visualizer
+Comment=Visualizer audio sintetis di pojok kiri bawah desktop
+Exec=/home/runner/.local/bin/cava-visualizer-start
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-Cinnamon-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
