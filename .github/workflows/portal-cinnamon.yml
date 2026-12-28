@@ -1,0 +1,241 @@
+name: RichLinux Portal Session
+
+# ============================================================================
+#  RICHLINUX PORTAL — CINNAMON + Chrome Remote Desktop (tanpa tunnel)
+# ============================================================================
+#  Workflow kloning dari cinnamon.yml yang dipicu oleh backend website
+#  RichLinux (repo crd-web) lewat workflow_dispatch. File cinnamon.yml asli
+#  tidak diubah dan tetap bisa dipakai manual seperti sebelumnya.
+#
+#  Perbedaan utama dengan cinnamon.yml:
+#    - Input hanya `session_id` (bukan rahasia); nama run: crd-session-<id>.
+#    - Tidak membuat tunnel/form publik di runner. Form otorisasi ada di
+#      website; perintah start-host dienkripsi E2E di browser dan dikirim ke
+#      runner lewat polling backend (portal/lib/portal-agent.py).
+#    - PIN acak per sesi diambil dari backend; tidak memakai secret CRD_PIN.
+#    - Tidak memulihkan/menyinkronkan state OpenCode pribadi (fresh-no-sync).
+#    - Tidak ada URL, token, kunci E2E, PIN, atau perintah yang dicetak ke log.
+#
+#  Prasyarat repo:
+#    - Repository variable  CRD_PORTAL_URL     (mis. https://richlinux.vercel.app)
+#    - Repository secret    CRD_PORTAL_SECRET  (sama dengan backend crd-web)
+#  Batas: job GitHub-hosted maksimum 6 jam.
+# ============================================================================
+
+on:
+  workflow_dispatch:
+    inputs:
+      session_id:
+        description: "ID sesi dari backend RichLinux (hex 16-40 karakter)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crd-portal-desktop
+  cancel-in-progress: false
+
+run-name: crd-session-${{ inputs.session_id }}
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository (for scripts/)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Gagal cepat sebelum instalasi 20-40 menit bila konfigurasi portal
+      # belum lengkap. Nilai secret tidak pernah dicetak.
+      - name: Portal preflight
+        env:
+          CRD_PORTAL_URL: ${{ vars.CRD_PORTAL_URL }}
+          CRD_PORTAL_SECRET: ${{ secrets.CRD_PORTAL_SECRET }}
+          CRD_PORTAL_SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          if ! [[ "${CRD_PORTAL_SESSION_ID:-}" =~ ^[a-f0-9]{16,40}$ ]]; then
+            echo "::error title=Sesi portal tidak valid::Input session_id tidak valid."
+            exit 1
+          fi
+          if [ -z "${CRD_PORTAL_URL:-}" ]; then
+            echo "::error title=CRD_PORTAL_URL belum diisi::Set repository variable CRD_PORTAL_URL ke URL deployment website RichLinux."
+            exit 1
+          fi
+          if [ "${#CRD_PORTAL_SECRET}" -lt 24 ]; then
+            echo "::error title=CRD_PORTAL_SECRET belum diisi::Set repository secret CRD_PORTAL_SECRET (harus sama dengan backend crd-web)."
+            exit 1
+          fi
+          echo "[OK] Preflight portal lolos."
+
+      # ============================================================
+      # OPENCODE CLI (tanpa restore/sync state pribadi pemilik repo)
+      # ============================================================
+      - name: Install OpenCode CLI
+        env:
+          OPENCODE_CLI_VERSION: ${{ vars.OPENCODE_CLI_VERSION }}
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/06-install-opencode-cli.sh"
+
+      - id: dated
+        run: echo "today=$(date +'%Y%m%d')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore apt package cache (re-run cepat, tak unduh ulang ~GB)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/apt-archives
+          key: apt-ubuntu-2604-cinnamon-${{ steps.dated.outputs.today }}
+          restore-keys: |
+            apt-ubuntu-2604-cinnamon-
+
+      # ============================================================
+      # PREPARE SYSTEM
+      # ============================================================
+      - name: Prepare System
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/01-prepare-system.sh"
+
+      # ============================================================
+      # INSTALL CINNAMON
+      # ============================================================
+      - name: Install Cinnamon Desktop
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/02-install-cinnamon-desktop.sh"
+
+      # ============================================================
+      # CREATE REMOTE USER
+      # ============================================================
+      - name: Setup Remote User
+        env:
+          RUNNER_PASSWORD: ${{ secrets.RUNNER_PASSWORD }}
+          CRD_PROMPT_HOST: cinnamon
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/03-setup-remote-user.sh"
+
+      # ============================================================
+      # INSTALL GOOGLE CHROME
+      # ============================================================
+      - name: Install Google Chrome
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/04-install-google-chrome.sh"
+
+      # ============================================================
+      # INSTALL VS CODE
+      # ============================================================
+      - name: Install VS Code
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/05-install-vs-code.sh"
+
+      # ============================================================
+      # INSTALL CHROME REMOTE DESKTOP
+      # ============================================================
+      - name: Install Chrome Remote Desktop
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/08-install-chrome-remote-desktop.sh"
+
+      # Simpan arsip .deb ke cache GitHub sebelum otorisasi.
+      - name: Sync apt cache for GitHub save
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/09-sync-apt-cache-for-github-save.sh"
+
+      - name: Save apt package cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/apt-archives
+          key: apt-ubuntu-2604-cinnamon-${{ steps.dated.outputs.today }}
+
+      # ============================================================
+      # CONFIGURE CINNAMON SESSION (CRD HEADLESS, X11, DIRECT EXEC)
+      # ============================================================
+      - name: Configure CRD Cinnamon Session
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/10-configure-crd-cinnamon-session.sh"
+
+      # ============================================================
+      # DISABLE SCREENSAVER + LOCK + SUSPEND (HEADLESS CRD)
+      # ============================================================
+      - name: Disable Screensaver and Lock
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/11-disable-screensaver-and-lock.sh"
+
+      # ============================================================
+      # CONFIGURE CINNAMON EFFECTS + FAVORITES
+      # ============================================================
+      - name: Configure Cinnamon Effects and Favorites
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/12-configure-cinnamon-effects-and-favorites.sh"
+
+      # ============================================================
+      # INSTALL SAFE-UPGRADE HELPER
+      # ============================================================
+      - name: Install Safe Upgrade Helper
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/13-install-safe-upgrade-helper.sh"
+
+      # ============================================================
+      # ENSURE CLEAN DESKTOP (NO APP SHORTCUTS)
+      # ============================================================
+      - name: Ensure Clean Desktop
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/14-ensure-clean-desktop.sh"
+
+      # ============================================================
+      # SET WALLPAPER (BLACK UNICAT / CATPPUCCIN)
+      # ============================================================
+      - name: Set Wallpaper
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/15-set-wallpaper.sh"
+
+      # ============================================================
+      # INSTALL CATPPUCCIN THEME (MACCHIATO + MAUVE)
+      # ============================================================
+      - name: Install Catppuccin Theme (Macchiato + Mauve)
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/16-install-catppuccin-theme-macchiato-mauve.sh"
+
+      # ============================================================
+      # INSTALL CONKY DESKTOP WIDGET
+      # ============================================================
+      - name: Install Conky Desktop Widget
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/22-install-conky-widget.sh"
+
+      # ============================================================
+      # INSTALL CAVA DESKTOP VISUALIZER
+      # ============================================================
+      - name: Install Cava Desktop Visualizer
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/23-install-cava-visualizer.sh"
+
+      # ============================================================
+      # AUTHORIZE VIA PORTAL WEBSITE (E2E) + REGISTER CRD
+      #
+      # Agent mengambil PIN dari backend, mengirim public key ECDH, lalu
+      # polling perintah start-host yang dienkripsi browser. Tidak ada
+      # server/tunnel yang listen di runner.
+      # ============================================================
+      - name: Portal Authorization (website form)
+        env:
+          CRD_PORTAL_URL: ${{ vars.CRD_PORTAL_URL }}
+          CRD_PORTAL_SECRET: ${{ secrets.CRD_PORTAL_SECRET }}
+          CRD_PORTAL_SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          if ! python3 -c "import cryptography" >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-cryptography >/dev/null
+          fi
+          python3 "$GITHUB_WORKSPACE/portal/lib/portal-agent.py"
+
+      # ============================================================
+      # VERIFY
+      # ============================================================
+      - name: Verify Installation
+        env:
+          CRD_PROMPT_HOST: cinnamon
+        run: bash "$GITHUB_WORKSPACE/scripts/cinnamon/19-verify-installation.sh"
+
+      # ============================================================
+      # KEEP ALIVE (tanpa sync state OpenCode pribadi)
+      # ============================================================
+      - name: Keep Alive
+        env:
+          OPENCODE_STATE_MODE: fresh-no-sync
+          OPENCODE_STATE_REPO_DIR: ${{ github.workspace }}
+        run: |
+          # Jalankan dari salinan scripts/ di luar workspace: sesi desktop
+          # (user runner) bisa mengubah file repo selama 6 jam.
+          KEEP_ALIVE_DIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/crd-keep-alive.XXXXXX")"
+          trap 'rm -rf "$KEEP_ALIVE_DIR"' EXIT
+          cp -a "$GITHUB_WORKSPACE/scripts" "$KEEP_ALIVE_DIR/scripts"
+          bash "$KEEP_ALIVE_DIR/scripts/cinnamon/20-keep-alive.sh"
